@@ -1,0 +1,442 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["PageTitle"] = "Dashboard";
+    ViewData["ActiveMenu"] = "Dashboard";
+
+    var displayName = User?.Identity?.IsAuthenticated == true && !string.IsNullOrWhiteSpace(User?.Identity?.Name)
+        ? User.Identity.Name!
+        : "System Administrator";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Views/Dashboard/css/dashboard.css" />
+}
+
+<div class="dash-container">
+    <!-- Status Pill -->
+    <div class="dash-status-row">
+        <span class="dash-status-pill">
+            <span class="dash-status-dot" aria-hidden="true"></span>
+            System Operational &bull; All Services Live
+        </span>
+    </div>
+
+    <!-- Greeting & Quick Actions -->
+    <section class="dash-hero">
+        <div class="dash-hero-text">
+            <h2 class="dash-greeting" id="dashGreeting" data-user-name="@displayName">
+                Good evening, @displayName
+            </h2>
+            <p class="dash-subtitle">
+                Platform administrator console - monitor carrier partners, policy performance, and claims liabilities.
+            </p>
+        </div>
+
+        <div class="dash-hero-actions">
+            <a class="dash-btn dash-btn-outline" asp-area="" asp-controller="Companies" asp-action="Index">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                    <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                    <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                    <path d="M10 6h4" />
+                    <path d="M10 10h4" />
+                    <path d="M10 14h4" />
+                    <path d="M10 18h4" />
+                </svg>
+                <span>Carrier Partners</span>
+            </a>
+
+            <a class="dash-btn dash-btn-outline" asp-area="" asp-controller="Quotations" asp-action="Index">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    <path d="M8 10h.01" />
+                    <path d="M12 10h.01" />
+                    <path d="M16 10h.01" />
+                </svg>
+                <span>Quotations</span>
+            </a>
+
+            <a class="dash-btn dash-btn-primary" asp-area="" asp-controller="Products" asp-action="Index">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 8v8" />
+                    <path d="M8 12h8" />
+                </svg>
+                <span>Create Insurance Plan</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="dash-kpi-grid" aria-label="Key Metrics">
+        <article class="dash-kpi-card" data-searchable="carrier partners approval">
+            <div class="dash-kpi-icon dash-icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                    <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                    <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                    <path d="M10 6h4" />
+                    <path d="M10 10h4" />
+                    <path d="M10 14h4" />
+                    <path d="M10 18h4" />
+                </svg>
+            </div>
+            <div class="dash-kpi-content">
+                <div class="dash-kpi-label">CARRIER PARTNERS</div>
+                <div class="dash-kpi-value">2</div>
+                <div class="dash-kpi-meta dash-meta-amber">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 8v4" />
+                        <path d="M12 16h.01" />
+                    </svg>
+                    <span>0 awaiting approval</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="dash-kpi-card" data-searchable="active policies live coverage">
+            <div class="dash-kpi-icon dash-icon-green" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                </svg>
+            </div>
+            <div class="dash-kpi-content">
+                <div class="dash-kpi-label">ACTIVE POLICIES</div>
+                <div class="dash-kpi-value">2</div>
+                <div class="dash-kpi-meta dash-meta-green">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                        <path d="m9 11 3 3L22 4" />
+                    </svg>
+                    <span>Platform-wide live coverage</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="dash-kpi-card" data-searchable="quotations catalog plans">
+            <div class="dash-kpi-icon dash-icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    <path d="M8 10h.01" />
+                    <path d="M12 10h.01" />
+                    <path d="M16 10h.01" />
+                </svg>
+            </div>
+            <div class="dash-kpi-content">
+                <div class="dash-kpi-label">QUOTATIONS</div>
+                <div class="dash-kpi-value">2</div>
+                <div class="dash-kpi-meta dash-meta-slate">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                        <path d="m3.3 7 8.7 5 8.7-5" />
+                        <path d="M12 22V12" />
+                    </svg>
+                    <span>3 catalog plans</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="dash-kpi-card" data-searchable="open claims under review">
+            <div class="dash-kpi-icon dash-icon-red" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86L7.86 2z" />
+                    <line x1="12" x2="12" y1="8" y2="12" />
+                    <line x1="12" x2="12.01" y1="16" y2="16" />
+                </svg>
+            </div>
+            <div class="dash-kpi-content">
+                <div class="dash-kpi-label">OPEN CLAIMS</div>
+                <div class="dash-kpi-value">2</div>
+                <div class="dash-kpi-meta dash-meta-red">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 8v4" />
+                        <path d="M12 16h.01" />
+                    </svg>
+                    <span>Under review</span>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Recent Activity Tables -->
+    <section class="dash-tables-grid">
+        <!-- Recent Quotation Requests -->
+        <div class="dash-card" data-searchable="recent quotation requests customer insurance plan est-premium status">
+            <div class="dash-card-header">
+                <div class="dash-card-title-group">
+                    <span class="dash-title-badge dash-icon-blue" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                            <path d="M8 10h.01" />
+                            <path d="M12 10h.01" />
+                            <path d="M16 10h.01" />
+                        </svg>
+                    </span>
+                    <h3 class="dash-card-title">Recent Quotation Requests</h3>
+                </div>
+                <a class="dash-view-all" asp-area="" asp-controller="Quotations" asp-action="Index">View All &rarr;</a>
+            </div>
+            <div class="dash-table-wrap">
+                <table class="dash-table">
+                    <thead>
+                        <tr>
+                            <th>CUSTOMER</th>
+                            <th>INSURANCE PLAN</th>
+                            <th>EST-PREMIUM</th>
+                            <th class="text-end">STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="dash-table-empty-row">
+                            <td colspan="4"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Recent Incident Claims -->
+        <div class="dash-card" data-searchable="recent incident claims policy detail amount status">
+            <div class="dash-card-header">
+                <div class="dash-card-title-group">
+                    <span class="dash-title-badge dash-icon-red" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86L7.86 2z" />
+                            <line x1="12" x2="12" y1="8" y2="12" />
+                            <line x1="12" x2="12.01" y1="16" y2="16" />
+                        </svg>
+                    </span>
+                    <h3 class="dash-card-title">Recent Incident Claims</h3>
+                </div>
+                <a class="dash-view-all" asp-area="" asp-controller="Claims" asp-action="Index">View All &rarr;</a>
+            </div>
+            <div class="dash-table-wrap">
+                <table class="dash-table">
+                    <thead>
+                        <tr>
+                            <th>POLICY</th>
+                            <th>INCIDENT DETAIL</th>
+                            <th>CLAIMS AMOUNT</th>
+                            <th class="text-end">STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="dash-table-empty-row">
+                            <td colspan="4"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom Three-Column Row -->
+    <section class="dash-bottom-grid">
+        <!-- Action Notices -->
+        <div class="dash-card" data-searchable="action notices carrier onboarding direct quote submissions">
+            <div class="dash-card-header">
+                <div class="dash-card-title-group">
+                    <span class="dash-title-plain-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                        </svg>
+                    </span>
+                    <h3 class="dash-card-title">Action Notices</h3>
+                </div>
+                <a class="dash-view-all" asp-area="" asp-controller="Companies" asp-action="Index">Directory</a>
+            </div>
+            <div class="dash-card-body dash-notices-list">
+                <div class="dash-notice-item">
+                    <span class="dash-notice-icon dash-icon-blue" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                            <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                            <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                            <path d="M10 6h4" />
+                            <path d="M10 10h4" />
+                        </svg>
+                    </span>
+                    <div class="dash-notice-content">
+                        <div class="dash-notice-title">Carrier Onboarding</div>
+                        <p class="dash-notice-desc">0 enterprise applicant(s) pending regulatory approval.</p>
+                        <a class="dash-notice-link" asp-area="" asp-controller="Companies" asp-action="Index">Action Required</a>
+                    </div>
+                </div>
+
+                <div class="dash-notice-item">
+                    <span class="dash-notice-icon dash-icon-amber" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                            <path d="M8 10h.01" />
+                            <path d="M12 10h.01" />
+                            <path d="M16 10h.01" />
+                        </svg>
+                    </span>
+                    <div class="dash-notice-content">
+                        <div class="dash-notice-title">Direct Quote Submissions</div>
+                        <p class="dash-notice-desc">0 direct customer proposal(s) awaiting underwriting.</p>
+                        <a class="dash-notice-link" asp-area="" asp-controller="Quotations" asp-action="Index">Review Queue</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Management Hub -->
+        <div class="dash-card" data-searchable="management hub carriers staff products quotes policies claims">
+            <div class="dash-card-header">
+                <div class="dash-card-title-group">
+                    <span class="dash-title-plain-icon text-primary" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                        </svg>
+                    </span>
+                    <h3 class="dash-card-title">Management Hub</h3>
+                </div>
+            </div>
+            <div class="dash-card-body">
+                <div class="dash-hub-grid">
+                    <a class="dash-hub-tile" asp-area="" asp-controller="Companies" asp-action="Index">
+                        <span class="dash-hub-icon dash-icon-blue" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                                <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                                <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                                <path d="M10 6h4" />
+                                <path d="M10 10h4" />
+                                <path d="M10 14h4" />
+                            </svg>
+                        </span>
+                        <span class="dash-hub-label">Carriers</span>
+                    </a>
+
+                    <a class="dash-hub-tile" asp-area="" asp-controller="Staff" asp-action="Index">
+                        <span class="dash-hub-icon dash-icon-green" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                        </span>
+                        <span class="dash-hub-label">Staff</span>
+                    </a>
+
+                    <a class="dash-hub-tile" asp-area="" asp-controller="Products" asp-action="Index">
+                        <span class="dash-hub-icon dash-icon-slate" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m7.5 4.27 9 5.15" />
+                                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                                <path d="m3.3 7 8.7 5 8.7-5" />
+                                <path d="M12 22V12" />
+                            </svg>
+                        </span>
+                        <span class="dash-hub-label">Products</span>
+                    </a>
+
+                    <a class="dash-hub-tile" asp-area="" asp-controller="Quotations" asp-action="Index">
+                        <span class="dash-hub-icon dash-icon-amber" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                <path d="M8 10h.01" />
+                                <path d="M12 10h.01" />
+                                <path d="M16 10h.01" />
+                            </svg>
+                        </span>
+                        <span class="dash-hub-label">Quotes</span>
+                    </a>
+
+                    <a class="dash-hub-tile" asp-area="" asp-controller="Insurance" asp-action="Index">
+                        <span class="dash-hub-icon dash-icon-purple" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <path d="m9 12 2 2 4-4" />
+                            </svg>
+                        </span>
+                        <span class="dash-hub-label">Policies</span>
+                    </a>
+
+                    <a class="dash-hub-tile" asp-area="" asp-controller="Claims" asp-action="Index">
+                        <span class="dash-hub-icon dash-icon-red" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="12" x2="12" y1="8" y2="12" />
+                                <line x1="12" x2="12.01" y1="16" y2="16" />
+                            </svg>
+                        </span>
+                        <span class="dash-hub-label">Claims</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Platform Summary -->
+        <div class="dash-card" data-searchable="platform summary active policies quotations pending carriers open claims">
+            <div class="dash-card-header">
+                <div class="dash-card-title-group">
+                    <span class="dash-title-plain-icon text-primary" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                            <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                        </svg>
+                    </span>
+                    <h3 class="dash-card-title">Platform Summary</h3>
+                </div>
+            </div>
+            <div class="dash-card-body dash-summary-body">
+                <div class="dash-donut-wrap">
+                    <svg class="dash-donut-svg" id="dashSummaryDonut" viewBox="0 0 120 120"
+                         data-active="0" data-quotations="0" data-pending="0" data-claims="0"
+                         role="img" aria-label="Platform Summary Donut Chart">
+                        <circle cx="60" cy="60" r="44" fill="none" stroke="#f1f5f9" stroke-width="14"></circle>
+                    </svg>
+                    <div class="dash-donut-center">
+                        <div class="dash-donut-count">2</div>
+                        <div class="dash-donut-label">PARTNERS</div>
+                    </div>
+                </div>
+
+                <ul class="dash-legend-list">
+                    <li class="dash-legend-item">
+                        <span class="dash-legend-left">
+                            <span class="dash-legend-dot dash-dot-blue" aria-hidden="true"></span>
+                            <span>Active Policies</span>
+                        </span>
+                        <span class="dash-legend-val">0</span>
+                    </li>
+                    <li class="dash-legend-item">
+                        <span class="dash-legend-left">
+                            <span class="dash-legend-dot dash-dot-green" aria-hidden="true"></span>
+                            <span>Quotations</span>
+                        </span>
+                        <span class="dash-legend-val">0</span>
+                    </li>
+                    <li class="dash-legend-item">
+                        <span class="dash-legend-left">
+                            <span class="dash-legend-dot dash-dot-amber" aria-hidden="true"></span>
+                            <span>Pending Carriers</span>
+                        </span>
+                        <span class="dash-legend-val">0</span>
+                    </li>
+                    <li class="dash-legend-item">
+                        <span class="dash-legend-left">
+                            <span class="dash-legend-dot dash-dot-red" aria-hidden="true"></span>
+                            <span>Open Claims</span>
+                        </span>
+                        <span class="dash-legend-val">0</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/Views/Dashboard/js/dashboard.js"></script>
+}

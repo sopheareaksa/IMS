@@ -220,9 +220,7 @@ D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\a3ygkwa5zy-{0}-2z0ns9nrw6-
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\nezrqnk58p-{0}-muycvpuwrr-muycvpuwrr.gz
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\v0zgfp0y55-{0}-87fc7y1x7t-87fc7y1x7t.gz
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\yfc7ypekbg-{0}-mlv21k5csn-mlv21k5csn.gz
-D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\9x2vgjhj5d-{0}-b9sayid5wm-b9sayid5wm.gz
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\4c4wz8nh97-{0}-61n19gt1b8-61n19gt1b8.gz
-D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\pyw5i0zp5y-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\4jac312428-{0}-bqjiyaj88i-bqjiyaj88i.gz
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\jpfomnmy4d-{0}-c2jlpeoesf-c2jlpeoesf.gz
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\85zgaibh1e-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -282,8 +280,6 @@ D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\fisd545o41-{0}-2z0ns9nrw6-
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\jgke8voo7d-{0}-muycvpuwrr-muycvpuwrr.gz
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\2oyoeuedff-{0}-87fc7y1x7t-87fc7y1x7t.gz
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\g73tookpgb-{0}-mlv21k5csn-mlv21k5csn.gz
-D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\ewa8amudze-{0}-pemd14ty36-pemd14ty36.gz
-D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\ynwqc5247o-{0}-pemd14ty36-pemd14ty36.gz
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\staticwebassets.build.json
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\staticwebassets.build.json.cache
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\staticwebassets.development.json
@@ -295,4 +291,17 @@ D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\refint\IMS.dll
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\IMS.pdb
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\IMS.genruntimeconfig.cache
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\ref\IMS.dll
-D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\IMS.sourcelink.json
+D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\pyw5i0zp5y-{0}-rjh7j4duc6-rjh7j4duc6.gz
+D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\ewa8amudze-{0}-qs805lv8tz-qs805lv8tz.gz
+D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\ynwqc5247o-{0}-qs805lv8tz-qs805lv8tz.gz
+C:\Users\Sensok PrimarySchool\.gemini\antigravity\brain\81653392-5621-4cdb-9831-6bf8b5e330ef\scratch\ims_out\appsettings.Development.json
+C:\Users\Sensok PrimarySchool\.gemini\antigravity\brain\81653392-5621-4cdb-9831-6bf8b5e330ef\scratch\ims_out\appsettings.json
+C:\Users\Sensok PrimarySchool\.gemini\antigravity\brain\81653392-5621-4cdb-9831-6bf8b5e330ef\scratch\ims_out\IMS.staticwebassets.runtime.json
+C:\Users\Sensok PrimarySchool\.gemini\antigravity\brain\81653392-5621-4cdb-9831-6bf8b5e330ef\scratch\ims_out\IMS.staticwebassets.endpoints.json
+C:\Users\Sensok PrimarySchool\.gemini\antigravity\brain\81653392-5621-4cdb-9831-6bf8b5e330ef\scratch\ims_out\IMS.exe
+C:\Users\Sensok PrimarySchool\.gemini\antigravity\brain\81653392-5621-4cdb-9831-6bf8b5e330ef\scratch\ims_out\IMS.deps.json
+C:\Users\Sensok PrimarySchool\.gemini\antigravity\brain\81653392-5621-4cdb-9831-6bf8b5e330ef\scratch\ims_out\IMS.runtimeconfig.json
+C:\Users\Sensok PrimarySchool\.gemini\antigravity\brain\81653392-5621-4cdb-9831-6bf8b5e330ef\scratch\ims_out\IMS.dll
+C:\Users\Sensok PrimarySchool\.gemini\antigravity\brain\81653392-5621-4cdb-9831-6bf8b5e330ef\scratch\ims_out\IMS.pdb
+D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\9x2vgjhj5d-{0}-b8fmw4aqpu-b8fmw4aqpu.gz

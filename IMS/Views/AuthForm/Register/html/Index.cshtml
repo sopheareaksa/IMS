@@ -1,0 +1,385 @@
+@{
+    Layout = null;
+    var activeAccountType = (ViewData["AccountType"]?.ToString() ?? "Customer") == "Partner"
+        ? "Partner"
+        : "Customer";
+    var isPartner = activeAccountType == "Partner";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - InsureHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/Views/AuthForm/Register/css/register.css" />
+</head>
+<body class="reg-body">
+    <main class="reg-page">
+        <section class="reg-card" aria-label="Register Container">
+            <!-- Left Hero Panel -->
+            <div class="reg-hero">
+                <div class="reg-hero-copy">
+                    <h1 class="reg-hero-title">
+                        Join InsureHub<br />
+                        Get covered<br />
+                        in minutes
+                    </h1>
+                    <p class="reg-hero-subtitle">
+                        Create your profile to explore top insurance policies, receive instant quotes, and manage your protection effortlessly.
+                    </p>
+                </div>
+
+                <div class="reg-hero-visual" aria-hidden="true">
+                    <div class="reg-shield-glow"></div>
+                    <div class="reg-shield">
+                        <svg class="reg-shield-bg" viewBox="0 0 180 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="regShieldGrad" x1="25" y1="15" x2="155" y2="195" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#6ca3ff" stop-opacity="0.72" />
+                                    <stop offset="100%" stop-color="#2c70f2" stop-opacity="0.48" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M90 10C90 10 156 26 164 38C164 114 148 164 90 198C32 164 16 114 16 38C24 26 90 10 90 10Z"
+                                  fill="url(#regShieldGrad)"
+                                  stroke="rgba(255,255,255,0.45)"
+                                  stroke-width="2" />
+                        </svg>
+
+                        <svg class="reg-umbrella-icon" width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2V4" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                            <path d="M3 13C3 8.03 7.03 4 12 4C16.97 4 21 8.03 21 13H3Z" fill="#ffffff" />
+                            <path d="M12 13V18.5C12 19.88 10.88 21 9.5 21C8.12 21 7 19.88 7 18.5" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" />
+                        </svg>
+
+                        <div class="reg-float-badge reg-badge-safe">
+                            <span class="reg-badge-dot reg-dot-green">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                            </span>
+                            <span>100% Safe</span>
+                        </div>
+
+                        <div class="reg-float-badge reg-badge-claims">
+                            <span class="reg-badge-dot reg-dot-amber">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <polyline points="12 7 12 12 15 14" />
+                                </svg>
+                            </span>
+                            <span>Fast Claims</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Form Panel -->
+            <div class="reg-form-panel">
+                <div class="reg-brand">
+                    <span class="reg-brand-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <path d="m9 12 2 2 4-4" />
+                        </svg>
+                    </span>
+                    <span class="reg-brand-name">Insure<span class="reg-brand-accent">Hub</span></span>
+                </div>
+
+                <div class="reg-tabs-wrap">
+                    <div class="reg-tabs" role="tablist" aria-label="Authentication Mode">
+                        <a class="reg-tab" asp-area="" asp-controller="AuthForm" asp-action="Login" role="tab" aria-selected="false">Log In</a>
+                        <a class="reg-tab active" asp-area="" asp-controller="AuthForm" asp-action="Register" role="tab" aria-selected="true">Register</a>
+                    </div>
+                </div>
+
+                <div class="reg-heading-group">
+                    <h2 class="reg-title" id="regHeadingTitle">@(isPartner ? "Partner Agency Onboarding" : "Create Customer Account")</h2>
+                    <p class="reg-subtitle" id="regHeadingSubtitle">@(isPartner ? "Register your insurance company or brokerage firm" : "Sign up as personal policyholder to get started")</p>
+                </div>
+
+                <!-- Account Type Pill Switcher -->
+                <div class="reg-type-wrap">
+                    <div class="reg-type-switch" role="tablist" aria-label="Account Type">
+                        <button type="button"
+                                class="reg-type-btn @(isPartner ? "" : "active")"
+                                data-account-type="Customer"
+                                role="tab"
+                                aria-selected="@(!isPartner ? "true" : "false")">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                            <span>Customer</span>
+                        </button>
+                        <button type="button"
+                                class="reg-type-btn @(isPartner ? "active" : "")"
+                                data-account-type="Partner"
+                                role="tab"
+                                aria-selected="@(isPartner ? "true" : "false")">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                                <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                                <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                            </svg>
+                            <span>Partner Company</span>
+                        </button>
+                    </div>
+                </div>
+
+                @if (ViewData["RegisterError"] is string errorMessage && !string.IsNullOrWhiteSpace(errorMessage))
+                {
+                    <div class="reg-alert" role="alert">@errorMessage</div>
+                }
+
+                <form id="registerForm" class="reg-form" asp-area="" asp-controller="AuthForm" asp-action="Register" method="post" novalidate>
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" id="accountTypeInput" name="AccountType" value="@activeAccountType" />
+
+                    <!-- Shared Credentials -->
+                    <div class="reg-grid-2">
+                        <div class="reg-field">
+                            <label class="reg-label" for="regUsername">
+                                <span id="regUsernameLabelText">@(isPartner ? "Agency Username" : "Username")</span>
+                                <span class="reg-req @(isPartner ? "" : "is-hidden")" id="regUsernameReq">*</span>
+                            </label>
+                            <input id="regUsername"
+                                   name="Username"
+                                   type="text"
+                                   class="reg-input"
+                                   placeholder="@(isPartner ? "e.g apex_agency" : "e.g john_doe")"
+                                   autocomplete="username"
+                                   value="@ViewData["Username"]"
+                                   required />
+                        </div>
+
+                        <div class="reg-field">
+                            <label class="reg-label" for="regEmail">
+                                <span id="regEmailLabelText">@(isPartner ? "Lead Admin Email" : "Email Address")</span>
+                                <span class="reg-req @(isPartner ? "" : "is-hidden")" id="regEmailReq">*</span>
+                            </label>
+                            <input id="regEmail"
+                                   name="Email"
+                                   type="email"
+                                   class="reg-input"
+                                   placeholder="@(isPartner ? "admin@agency.com" : "name@example.com")"
+                                   autocomplete="email"
+                                   value="@ViewData["Email"]"
+                                   required />
+                        </div>
+                    </div>
+
+                    <div class="reg-field">
+                        <label class="reg-label" for="regPassword">
+                            <span>Password</span>
+                            <span class="reg-req @(isPartner ? "" : "is-hidden")" id="regPasswordReq">*</span>
+                        </label>
+                        <div class="reg-password-wrap">
+                            <input id="regPassword"
+                                   name="Password"
+                                   type="password"
+                                   class="reg-input reg-input-password"
+                                   placeholder="Minimum 6 characters"
+                                   autocomplete="new-password"
+                                   minlength="6"
+                                   required />
+                            <button type="button"
+                                    id="toggleRegPasswordBtn"
+                                    class="reg-eye-btn"
+                                    aria-label="Show password"
+                                    aria-pressed="false">
+                                <svg id="regEyeOpen" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                                <svg id="regEyeClosed" class="is-hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                                    <line x1="2" x2="22" y1="2" y2="22" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Customer Specific Fields -->
+                    <div id="customerFields" class="@(isPartner ? "is-hidden" : "")">
+                        <div class="reg-grid-2">
+                            <div class="reg-field">
+                                <label class="reg-label" for="regFullName">Full Legal Name</label>
+                                <input id="regFullName"
+                                       name="FullName"
+                                       type="text"
+                                       class="reg-input"
+                                       placeholder="Jane Doe"
+                                       value="@ViewData["FullName"]"
+                                       data-required-group="Customer" />
+                            </div>
+
+                            <div class="reg-field">
+                                <label class="reg-label" for="regPhone">Phone Number</label>
+                                <input id="regPhone"
+                                       name="PhoneNumber"
+                                       type="tel"
+                                       class="reg-input"
+                                       placeholder="+12345678900"
+                                       value="@ViewData["PhoneNumber"]"
+                                       data-required-group="Customer" />
+                            </div>
+                        </div>
+
+                        <div class="reg-field">
+                            <label class="reg-label" for="regAddress">Residential Address</label>
+                            <input id="regAddress"
+                                   name="ResidentialAddress"
+                                   type="text"
+                                   class="reg-input"
+                                   placeholder="123 Street Name, City, Country"
+                                   value="@ViewData["ResidentialAddress"]" />
+                        </div>
+
+                        <div class="reg-grid-2">
+                            <div class="reg-field">
+                                <label class="reg-label" for="regDob">Date of Birth</label>
+                                <input id="regDob"
+                                       name="DateOfBirth"
+                                       type="text"
+                                       class="reg-input"
+                                       placeholder="mm/dd/yyyy"
+                                       value="@ViewData["DateOfBirth"]" />
+                            </div>
+
+                            <div class="reg-field">
+                                <label class="reg-label" for="regNationalId">National ID / Passport</label>
+                                <input id="regNationalId"
+                                       name="NationalId"
+                                       type="text"
+                                       class="reg-input"
+                                       placeholder="ID-987654321"
+                                       value="@ViewData["NationalId"]"
+                                       data-required-group="Customer" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Partner Company Specific Fields -->
+                    <div id="partnerFields" class="@(isPartner ? "" : "is-hidden")">
+                        <div class="reg-field">
+                            <label class="reg-label" for="regCompanyName">
+                                <span>Company Legal Name</span>
+                                <span class="reg-req">*</span>
+                            </label>
+                            <input id="regCompanyName"
+                                   name="CompanyName"
+                                   type="text"
+                                   class="reg-input"
+                                   placeholder="e.g. Apex Underwriting &amp; Insurance Co."
+                                   value="@ViewData["CompanyName"]"
+                                   data-required-group="Partner" />
+                        </div>
+
+                        <div class="reg-grid-2">
+                            <div class="reg-field">
+                                <label class="reg-label" for="regCompanyEmail">
+                                    <span>Business Email</span>
+                                    <span class="reg-req">*</span>
+                                </label>
+                                <input id="regCompanyEmail"
+                                       name="CompanyEmail"
+                                       type="email"
+                                       class="reg-input"
+                                       placeholder="info@agency.com"
+                                       value="@ViewData["CompanyEmail"]"
+                                       data-required-group="Partner" />
+                            </div>
+
+                            <div class="reg-field">
+                                <label class="reg-label" for="regCompanyPhone">
+                                    <span>Business Phone</span>
+                                    <span class="reg-req">*</span>
+                                </label>
+                                <input id="regCompanyPhone"
+                                       name="CompanyPhone"
+                                       type="tel"
+                                       class="reg-input"
+                                       placeholder="+12345678900"
+                                       value="@ViewData["CompanyPhone"]"
+                                       data-required-group="Partner" />
+                            </div>
+                        </div>
+
+                        <div class="reg-grid-2">
+                            <div class="reg-field">
+                                <label class="reg-label" for="regLeadAgent">
+                                    <span>Lead Agent Name</span>
+                                    <span class="reg-req">*</span>
+                                </label>
+                                <input id="regLeadAgent"
+                                       name="LeadAgentFullName"
+                                       type="text"
+                                       class="reg-input"
+                                       placeholder="Jane Doe"
+                                       value="@ViewData["LeadAgentFullName"]"
+                                       data-required-group="Partner" />
+                            </div>
+
+                            <div class="reg-field">
+                                <label class="reg-label" for="regBranch">Primary Branch</label>
+                                <input id="regBranch"
+                                       name="Branch"
+                                       type="text"
+                                       class="reg-input"
+                                       placeholder="Headquarters"
+                                       value="@ViewData["Branch"]" />
+                            </div>
+                        </div>
+
+                        <div class="reg-field">
+                            <label class="reg-label" for="regCompanyAddress">Headquarters Address</label>
+                            <input id="regCompanyAddress"
+                                   name="CompanyAddress"
+                                   type="text"
+                                   class="reg-input"
+                                   placeholder="456 Tower Way, Floor 12, City, Country"
+                                   value="@ViewData["CompanyAddress"]" />
+                        </div>
+
+                        <div class="reg-partner-note" role="note">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                <path d="m9 12 2 2 4-4" />
+                            </svg>
+                            <span>Carrier applications undergo regulatory review prior to live policy underwriting.</span>
+                        </div>
+                    </div>
+
+                    <div class="reg-client-error" id="regClientError" aria-live="polite"></div>
+
+                    <button type="submit" class="reg-submit-btn" id="regSubmitBtn">
+                        <svg id="regSubmitIconCustomer" class="@(isPartner ? "is-hidden" : "")" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="m16 11 2 2 4-4" />
+                        </svg>
+                        <svg id="regSubmitIconPartner" class="@(isPartner ? "" : "is-hidden")" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <path d="m9 15 2 2 4-4" />
+                        </svg>
+                        <span id="regSubmitLabel">@(isPartner ? "Submit Partner Application" : "Create Customer Account")</span>
+                    </button>
+
+                    <p class="reg-footer-text">
+                        Already registered?
+                        <a class="reg-signin-link" asp-area="" asp-controller="AuthForm" asp-action="Login">Sign in here</a>
+                    </p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <script src="~/Views/AuthForm/Register/js/register.js"></script>
+</body>
+</html>

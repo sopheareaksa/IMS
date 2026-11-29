@@ -1,0 +1,97 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Lesson-Intern\\IMS\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{FF5A2183-1BB2-DD8B-4D51-6741DF95F805}|IMS\\IMS.csproj|d:\\lesson-intern\\ims\\ims\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FF5A2183-1BB2-DD8B-4D51-6741DF95F805}|IMS\\IMS.csproj|solutionrelative:ims\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF5A2183-1BB2-DD8B-4D51-6741DF95F805}|IMS\\IMS.csproj|d:\\lesson-intern\\ims\\ims\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FF5A2183-1BB2-DD8B-4D51-6741DF95F805}|IMS\\IMS.csproj|solutionrelative:ims\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FF5A2183-1BB2-DD8B-4D51-6741DF95F805}|IMS\\IMS.csproj|d:\\lesson-intern\\ims\\ims\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FF5A2183-1BB2-DD8B-4D51-6741DF95F805}|IMS\\IMS.csproj|solutionrelative:ims\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 459,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{8b6f3c64-44b4-4b53-9a3d-6b5832a8183c}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\Lesson-Intern\\IMS\\IMS\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "IMS\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\Lesson-Intern\\IMS\\IMS\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "IMS\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGABAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-17T08:41:45.031Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\Lesson-Intern\\IMS\\IMS\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "IMS\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\Lesson-Intern\\IMS\\IMS\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "IMS\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-10-17T08:41:28.778Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\Lesson-Intern\\IMS\\IMS\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "IMS\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\Lesson-Intern\\IMS\\IMS\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "IMS\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-17T08:41:22.744Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 1514,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{3a0279d4-1a5c-4f7e-97c2-ec06915e7142}"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 529,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
