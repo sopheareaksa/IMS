@@ -9,7 +9,7 @@ namespace IMS.Controllers
         /// </summary>
         public IActionResult Index()
         {
-            return View("~/Views/Dashboard/html/Index.cshtml");
+            return View("~/Views/Admin/html/Dashboard.cshtml");
         }
     }
 }
