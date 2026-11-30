@@ -1,0 +1,137 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["PageTitle"] = "Dashboard";
+    ViewData["ActiveMenu"] = "CustomerDashboard";
+    ViewData["Portal"] = "Customer";
+
+    var displayName = User?.Identity?.IsAuthenticated == true && !string.IsNullOrWhiteSpace(User?.Identity?.Name)
+        ? User.Identity.Name!
+        : "Kimleng90";
+    ViewData["PortalUserName"] = displayName;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Views/Customer/css/dashboard.css" />
+}
+
+<div class="customer-dashboard">
+    <div class="customer-status-row">
+        <span class="customer-status-pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>
+            Personal Policyholder Account <span aria-hidden="true">&bull;</span> Protected
+        </span>
+    </div>
+
+    <section class="customer-hero">
+        <div>
+            <h2 class="customer-greeting" id="customerGreeting" data-user-name="@displayName">Good evening, @displayName</h2>
+            <p class="customer-subtitle">Manage your active insurance policies, track quotation inquiries, and monitor claims.</p>
+        </div>
+        <div class="customer-actions">
+            <a class="customer-button customer-button-light" asp-controller="Customer" asp-action="BrowsePlans">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z" /><path d="M4 5.5v15M8 7h8m-8 4h8" /></svg>
+                Explore Plans
+            </a>
+            <a class="customer-button customer-button-light" asp-controller="Customer" asp-action="MyQuotations">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" /><path d="M8 10h.01M12 10h.01M16 10h.01" /></svg>
+                My Quotations
+            </a>
+            <a class="customer-button customer-button-primary" asp-controller="Customer" asp-action="BrowsePlans">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v8m-4-4h8" /></svg>
+                Get Protected Today
+            </a>
+        </div>
+    </section>
+
+    <section class="customer-metrics" aria-label="Your insurance summary">
+        <article class="customer-metric-card" data-searchable="active policies policy coverage">
+            <span class="customer-metric-icon metric-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>
+            </span>
+            <div class="customer-metric-content">
+                <span class="customer-metric-label">ACTIVE POLICIES</span>
+                <strong class="customer-metric-value">0</strong>
+                <a class="customer-metric-link" asp-controller="Customer" asp-action="BrowsePlans">View policy details <span aria-hidden="true">&rarr;</span></a>
+            </div>
+        </article>
+        <article class="customer-metric-card" data-searchable="quote inquiries quotations proposals">
+            <span class="customer-metric-icon metric-amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" /><path d="M8 10h.01M12 10h.01M16 10h.01" /></svg>
+            </span>
+            <div class="customer-metric-content">
+                <span class="customer-metric-label">QUOTE INQUIRIES</span>
+                <strong class="customer-metric-value">0</strong>
+                <a class="customer-metric-link metric-link-amber" asp-controller="Customer" asp-action="MyQuotations">Track proposals <span aria-hidden="true">&rarr;</span></a>
+            </div>
+        </article>
+        <article class="customer-metric-card" data-searchable="claims filed claim progress">
+            <span class="customer-metric-icon metric-red" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7.86 2h8.28L22 7.86v8.28L16.14 22H7.86L2 16.14V7.86L7.86 2Z" /><path d="M12 8v4m0 4h.01" /></svg>
+            </span>
+            <div class="customer-metric-content">
+                <span class="customer-metric-label">CLAIMS FILED</span>
+                <strong class="customer-metric-value">0</strong>
+                <a class="customer-metric-link metric-link-red" asp-controller="Claims" asp-action="Index">0 claim(s) in progress</a>
+            </div>
+        </article>
+    </section>
+
+    <section class="customer-overview-grid" aria-label="Your account activity">
+        <article class="customer-panel" data-searchable="my active policies">
+            <header class="customer-panel-header">
+                <div class="customer-panel-title"><span class="panel-symbol symbol-green" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg>
+                </span><h3>My Active Policies</h3></div>
+                <a class="customer-view-all" asp-controller="Customer" asp-action="BrowsePlans">View All <span aria-hidden="true">&rarr;</span></a>
+            </header>
+            <div class="customer-empty-state">
+                <span class="empty-box-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 7 9 5 9-5M12 22V12M4 7.5 12 3l8 4.5v9L12 21l-8-4.5Z" /><path d="m8 5.2 8.5 4.7" /></svg></span>
+                <strong>No Active Policies yet</strong>
+                <p>Publish your agency's insurance product to receive<br class="desktop-break" /> customer quote requests.</p>
+            </div>
+        </article>
+        <article class="customer-panel" data-searchable="recent quotation request quotes">
+            <header class="customer-panel-header">
+                <div class="customer-panel-title"><span class="panel-symbol symbol-amber" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" /><path d="M8 10h.01M12 10h.01M16 10h.01" /></svg>
+                </span><h3>Recent Quotation Request</h3></div>
+                <a class="customer-view-all" asp-controller="Customer" asp-action="MyQuotations">View All <span aria-hidden="true">&rarr;</span></a>
+            </header>
+            <div class="customer-empty-state">
+                <span class="empty-box-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 7 9 5 9-5M12 22V12M4 7.5 12 3l8 4.5v9L12 21l-8-4.5Z" /><path d="m8 5.2 8.5 4.7" /></svg></span>
+                <strong>No quotations requested yet</strong>
+                <p>Publish your agency's insurance product to receive<br class="desktop-break" /> customer quote requests.</p>
+            </div>
+        </article>
+    </section>
+
+    <section class="customer-bottom-grid">
+        <article class="customer-panel guidance-panel" data-searchable="policyholder guidance coverage verification quote approvals">
+            <header class="customer-panel-header"><h3>Policyholder Guidance</h3></header>
+            <div class="guidance-list">
+                <div class="guidance-item">
+                    <span class="guidance-icon metric-green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg></span>
+                    <div><strong>Coverage Verification</strong><p>You have 0 active policy(ies) protecting your assets.</p></div>
+                </div>
+                <div class="guidance-item">
+                    <span class="guidance-icon metric-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" /><path d="M8 10h.01M12 10h.01M16 10h.01" /></svg></span>
+                    <div><strong>Quote Approvals</strong><p>Accepted quotes can be activated instantly via digital payment and QR verification.</p></div>
+                </div>
+            </div>
+        </article>
+
+        <article class="customer-panel quick-navigation" data-searchable="quick navigation staff quotes products policies">
+            <header class="customer-panel-header"><div class="customer-panel-title"><span class="quick-grid-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span><h3>Quick Navigation</h3></div></header>
+            <div class="quick-link-grid">
+                <a class="quick-link" asp-controller="Staff" asp-action="Index"><span class="quick-link-icon metric-green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></svg></span><span>Staff</span></a>
+                <a class="quick-link" asp-controller="Customer" asp-action="MyQuotations"><span class="quick-link-icon metric-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" /><path d="M8 10h.01M12 10h.01M16 10h.01" /></svg></span><span>Quotes</span></a>
+                <a class="quick-link" asp-controller="Customer" asp-action="BrowsePlans"><span class="quick-link-icon metric-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 7 9 5 9-5M12 22V12M4 7.5 12 3l8 4.5v9L12 21l-8-4.5Z" /></svg></span><span>Products</span></a>
+                <a class="quick-link" asp-controller="Insurance" asp-action="Index"><span class="quick-link-icon metric-slate" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2Z" /></svg></span><span>Policies</span></a>
+            </div>
+        </article>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/Views/Customer/js/dashboard.js"></script>
+}

@@ -1,0 +1,75 @@
+@model CustomerInsurancePlan
+@{
+    ViewData["Title"] = "Request Quotation";
+    ViewData["PageTitle"] = $"Request Quotation - {Model.Name}";
+    ViewData["ActiveMenu"] = "BrowsePlans";
+    ViewData["Portal"] = "Customer";
+    ViewData["PortalUserName"] = User?.Identity?.IsAuthenticated == true && !string.IsNullOrWhiteSpace(User.Identity.Name) ? User.Identity.Name : "Kimleng90";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Views/Customer/css/quotation.css" />
+}
+
+<div class="customer-quotation-page">
+    <article class="customer-quotation-card">
+        <header class="customer-quotation-banner">
+            <span class="customer-quotation-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14Z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg> Official Quotation Inquiry</span>
+            <h2>Request an Insurance Quotation</h2>
+            <p>Submit your applicant information to receive an estimated quote proposal from the insurer.</p>
+        </header>
+        <form class="customer-quotation-form" id="customerQuotationForm">
+            <section class="customer-quotation-plan" aria-label="Selected insurance plan">
+                <div><span class="customer-quotation-plan-type">@Model.Category INSURANCE</span><h3>@Model.Name</h3><p>Underwritten by @Model.Provider</p></div>
+                <div class="customer-quotation-base"><span>Base price</span><strong>$@Model.AnnualPremium.ToString("N2") <small>/ yr</small></strong></div>
+            </section>
+            <section class="customer-quotation-profile" aria-label="Applicant profile">
+                <h3>Applicant profile</h3>
+                <div><span>Full name</span><strong>Enter your name below</strong></div>
+                <div><span>Contact phone</span><strong>Enter your phone below</strong></div>
+                <div><span>Address</span><strong>Enter your address below</strong></div>
+                <div><span>Plan code</span><strong>@Model.PlanCode</strong></div>
+            </section>
+            <div class="customer-quotation-fields">
+                <div class="customer-quotation-field customer-quotation-field-wide">
+                    <label for="applicantName">Applicant full name</label>
+                    <input id="applicantName" name="applicantName" type="text" autocomplete="name" maxlength="100" required placeholder="Your full legal name" />
+                </div>
+                <div class="customer-quotation-field">
+                    <label for="applicantPhone">Contact phone</label>
+                    <input id="applicantPhone" name="applicantPhone" type="tel" autocomplete="tel" maxlength="30" required placeholder="Phone number" />
+                </div>
+                <div class="customer-quotation-field">
+                    <label for="applicantAddress">Address</label>
+                    <input id="applicantAddress" name="applicantAddress" type="text" autocomplete="street-address" maxlength="200" required placeholder="Residential address" />
+                </div>
+                <div class="customer-quotation-field customer-quotation-field-wide">
+                    <label for="desiredPremium">Estimated desired premium ($)</label>
+                    <div class="customer-quotation-premium"><span>$</span><input id="desiredPremium" name="desiredPremium" type="number" min="1" max="1000000" step="0.01" value="@Model.AnnualPremium.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)" required /><small>/ year</small></div>
+                </div>
+                <div class="customer-quotation-field customer-quotation-field-wide">
+                    <label for="specialNotes">Special notes, asset details, or history</label>
+                    <textarea id="specialNotes" name="specialNotes" maxlength="1500" placeholder="Mention any specific requirements, insured property details, health disclosures, or questions for the underwriting team..."></textarea>
+                </div>
+            </div>
+            <p class="customer-quotation-demo-note" id="quotationPrototypeNote" tabindex="-1">Prototype preview: this form does not send or save a quotation request.</p>
+            <div class="customer-quotation-form-actions">
+                <a asp-controller="Customer" asp-action="PlanDetails" asp-route-id="@Model.Id">Cancel</a>
+                <button type="submit">Submit Quotation Request</button>
+            </div>
+        </form>
+    </article>
+</div>
+
+<div class="customer-quotation-modal" id="quotationConfirmation" role="presentation" hidden>
+    <section class="customer-quotation-dialog" role="dialog" aria-modal="true" aria-labelledby="quotationConfirmationTitle" aria-describedby="quotationConfirmationDescription" tabindex="-1">
+        <span class="customer-quotation-success-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
+        <h3 id="quotationConfirmationTitle">Request preview complete</h3>
+        <p id="quotationConfirmationDescription">This prototype has not sent or saved your information. Connect a quotation service to submit real requests.</p>
+        <button id="quotationConfirmationOk" type="button">OK</button>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/Views/Customer/js/quotation.js"></script>
+}

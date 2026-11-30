@@ -25,9 +25,6 @@
     <Folder Include="Views\Agent\css\" />
     <Folder Include="Views\Agent\html\" />
     <Folder Include="Views\Agent\js\" />
-    <Folder Include="Views\Customer\css\" />
-    <Folder Include="Views\Customer\html\" />
-    <Folder Include="Views\Customer\js\" />
     <Folder Include="Views\Staff\css\" />
     <Folder Include="Views\Staff\html\" />
     <Folder Include="Views\Staff\js\" />

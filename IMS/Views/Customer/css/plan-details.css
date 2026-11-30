@@ -1,0 +1,26 @@
+.customer-plan-detail-page { max-width: 760px; margin: 14px auto; color: #0f172a; }
+.customer-plan-detail-card { overflow: hidden; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; }
+.customer-plan-detail-banner { padding: 18px 22px; background: #2563eb; color: #fff; }
+.customer-plan-detail-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; font-size: 9px; }
+.customer-plan-detail-badge svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.customer-plan-detail-banner h2 { margin: 8px 0 4px; font-size: 19px; font-weight: 700; }
+.customer-plan-detail-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0; color: #dbeafe; font-size: 9px; }
+.customer-plan-code { padding: 3px 7px; border-radius: 999px; background: #fff; color: #334155; font-size: 8px; font-weight: 700; }
+.customer-plan-detail-content { display: flex; flex-direction: column; gap: 14px; padding: 17px 18px; }
+.customer-plan-detail-price { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 10px; background: #eaf8ee; }
+.customer-plan-detail-price span { display: block; color: #64748b; font-size: 8px; font-weight: 700; text-transform: uppercase; }
+.customer-plan-detail-price strong { display: block; margin-top: 2px; color: #16a34a; font-size: 17px; }
+.customer-plan-detail-price small { color: #64748b; font-size: 9px; }
+.customer-plan-section-title { margin: 0 0 7px; color: #64748b; font-size: 9px; font-weight: 700; text-transform: uppercase; }
+.customer-plan-description-box { margin: 0; padding: 12px; border: 1px solid #dbe2eb; border-radius: 9px; background: #f8fafc; color: #64748b; font-size: 10px; line-height: 1.6; }
+.customer-provider-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.customer-provider-fact { padding: 10px 12px; border: 1px solid #dbe2eb; border-radius: 9px; background: #f8fafc; }
+.customer-provider-fact span { display: block; margin-bottom: 4px; color: #94a3b8; font-size: 7px; font-weight: 700; text-transform: uppercase; }
+.customer-provider-fact strong, .customer-provider-fact a { color: #334155; font-size: 9px; font-weight: 600; overflow-wrap: anywhere; }
+.customer-provider-fact a { color: #2563eb; text-decoration: none; }
+.customer-plan-detail-actions { display: flex; justify-content: space-between; gap: 10px; padding-top: 1px; }
+.customer-plan-detail-actions a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid #d1d5db; border-radius: 7px; color: #334155; font-size: 9px; font-weight: 600; text-decoration: none; }
+.customer-plan-detail-actions a:hover { border-color: #2563eb; color: #2563eb; }
+.customer-plan-detail-actions .customer-plan-customize { border-color: #0783f9; background: #0783f9; color: #fff; }
+.customer-plan-detail-actions .customer-plan-customize:hover { background: #056bce; color: #fff; }
+@media (max-width: 767.98px) { .customer-plan-detail-page { margin: 0; } .customer-plan-detail-banner { padding: 16px; } .customer-plan-detail-content { padding: 13px; } .customer-plan-detail-banner h2 { font-size: 17px; } }

@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "My Quotations";
+    ViewData["PageTitle"] = "My Quotations";
+    ViewData["ActiveMenu"] = "Quotations";
+    ViewData["Portal"] = "Customer";
+    ViewData["PortalUserName"] = User?.Identity?.IsAuthenticated == true && !string.IsNullOrWhiteSpace(User.Identity.Name) ? User.Identity.Name : "Kimleng90";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Views/Customer/css/plans.css" />
+}
+
+<div class="customer-plans-page">
+    <div class="customer-verified-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14Z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg> Customer Requests</div>
+    <section class="customer-plans-intro">
+        <div><h2 class="customer-plans-title">My Quote Requests</h2><p class="customer-plans-description">Review quotation requests associated with your account.</p></div>
+        <a asp-controller="Customer" asp-action="BrowsePlans">Browse Plans</a>
+    </section>
+    <section class="customer-quotations-empty">
+        <h3>No quotation requests to display</h3>
+        <p>This UI preview does not save submitted requests. Browse a plan to view the quotation form.</p>
+        <a asp-controller="Customer" asp-action="BrowsePlans">Explore plans</a>
+    </section>
+</div>

@@ -1,0 +1,60 @@
+.customer-plans-page { display: flex; flex-direction: column; gap: 16px; color: #0f172a; }
+.customer-plans-intro { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+.customer-plans-title { margin: 0 0 3px; font-size: 24px; font-weight: 700; letter-spacing: -.03em; }
+.customer-plans-description { margin: 0; color: #64748b; font-size: 12px; }
+.customer-plans-intro a { margin-top: 6px; color: #2563eb; font-size: 11px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.customer-plans-intro a:hover { text-decoration: underline; }
+.customer-verified-pill { display: inline-flex; align-items: center; gap: 5px; width: fit-content; padding: 4px 8px; border-radius: 999px; background: #eff6ff; color: #2563eb; font-size: 9px; font-weight: 600; }
+.customer-verified-pill svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.customer-plan-filters { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(125px, .7fr) minmax(125px, .7fr) 40px; gap: 9px; align-items: center; padding: 9px 14px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; }
+.customer-plan-search, .customer-plan-filters select { width: 100%; height: 34px; padding: 0 10px; border: 1px solid #dbe2eb; border-radius: 7px; background: #fff; color: #334155; font: inherit; font-size: 10px; }
+.customer-plan-search-wrap { position: relative; }
+.customer-plan-search-wrap svg { position: absolute; top: 10px; left: 10px; width: 14px; height: 14px; fill: none; stroke: #94a3b8; stroke-width: 1.8; pointer-events: none; }
+.customer-plan-search { padding-left: 31px; }
+.customer-filter-button { height: 34px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 7px; background: #0783f9; color: #fff; cursor: pointer; }
+.customer-filter-button:hover { background: #056bce; }
+.customer-filter-button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.customer-plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.customer-plan-card { overflow: hidden; border: 1px solid #dbe2eb; border-radius: 12px; background: #fff; transition: box-shadow .15s ease, transform .15s ease; }
+.customer-plan-card:hover { box-shadow: 0 8px 20px rgba(15, 23, 42, .08); transform: translateY(-2px); }
+.customer-plan-card-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 9px 10px 6px; }
+.customer-plan-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+.customer-plan-badge { padding: 3px 7px; border-radius: 999px; background: #eaf3ff; color: #1683e8; font-size: 7px; font-weight: 700; }
+.customer-plan-official { padding: 4px 7px; border-radius: 999px; background: #111827; color: #fff; font-size: 7px; font-weight: 700; white-space: nowrap; }
+.customer-plan-card-title { margin: 0; padding: 0 11px 6px; color: #0f172a; font-size: 11px; font-weight: 700; }
+.customer-plan-provider { margin: -2px 11px 7px; color: #94a3b8; font-size: 8px; }
+.customer-plan-copy { min-height: 36px; margin: 0; padding: 8px 11px; border-top: 1px solid #e5e7eb; color: #64748b; font-size: 8px; line-height: 1.45; }
+.customer-plan-premium { display: flex; align-items: center; justify-content: space-between; margin: 5px 10px 9px; padding: 8px 9px; border: 1px solid #e5e7eb; border-radius: 9px; background: #f8fafc; }
+.customer-plan-premium-label { display: block; color: #64748b; font-size: 7px; font-weight: 700; text-transform: uppercase; }
+.customer-plan-premium-value { display: block; margin-top: 1px; color: #16a34a; font-size: 12px; font-weight: 700; }
+.customer-plan-shield { width: 23px; height: 23px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; background: #dcfce7; color: #16a34a; }
+.customer-plan-shield svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.customer-plan-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 10px 10px; }
+.customer-plan-actions a { display: inline-flex; justify-content: center; align-items: center; min-height: 25px; border: 1px solid #d1d5db; border-radius: 6px; color: #334155; font-size: 8px; font-weight: 600; text-decoration: none; }
+.customer-plan-actions .customer-plan-quote-link { border-color: #0783f9; background: #0783f9; color: #fff; }
+.customer-plan-actions a:hover { border-color: #2563eb; color: #2563eb; }
+.customer-plan-actions .customer-plan-quote-link:hover { background: #056bce; color: #fff; }
+.customer-plans-empty { display: none; grid-column: 1 / -1; padding: 32px 16px; border: 1px dashed #cbd5e1; border-radius: 12px; background: #fff; color: #64748b; font-size: 13px; text-align: center; }
+.customer-quotations-empty { padding: 36px 18px; border: 1px solid #dbe2eb; border-radius: 12px; background: #fff; text-align: center; }
+.customer-quotations-empty h3 { margin: 0 0 8px; font-size: 15px; }
+.customer-quotations-empty p { margin: 0 0 16px; color: #64748b; font-size: 11px; }
+.customer-quotations-empty a { display: inline-flex; padding: 8px 12px; border-radius: 6px; background: #0783f9; color: #fff; font-size: 10px; font-weight: 600; text-decoration: none; }
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .customer-plans-page { gap: 10px; }
+    .customer-plans-title { font-size: 18px; }
+    .customer-plans-description { font-size: 9px; }
+    .customer-plan-grid { gap: 10px; }
+    .customer-plan-filters { grid-template-columns: minmax(125px, 1fr) minmax(90px, .7fr) minmax(90px, .7fr) 34px; gap: 6px; padding: 7px 9px; }
+    .customer-plan-search, .customer-plan-filters select, .customer-filter-button { height: 30px; font-size: 8px; }
+}
+@media (max-width: 767.98px) {
+    .customer-plans-title { font-size: 21px; }
+    .customer-plans-intro { flex-direction: column; gap: 5px; }
+    .customer-plans-intro a { margin-top: 0; }
+    .customer-plan-filters { grid-template-columns: 1fr 1fr 40px; }
+    .customer-plan-search-wrap { grid-column: 1 / -1; }
+    .customer-plan-grid { grid-template-columns: 1fr; }
+    .customer-plan-card-title { font-size: 13px; }
+    .customer-plan-copy { min-height: unset; }
+}

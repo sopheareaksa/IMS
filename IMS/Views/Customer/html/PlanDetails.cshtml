@@ -1,0 +1,39 @@
+@model CustomerInsurancePlan
+@{
+    ViewData["Title"] = "Plan Details";
+    ViewData["PageTitle"] = "Insurance Plan Details";
+    ViewData["ActiveMenu"] = "BrowsePlans";
+    ViewData["Portal"] = "Customer";
+    ViewData["PortalUserName"] = User?.Identity?.IsAuthenticated == true && !string.IsNullOrWhiteSpace(User.Identity.Name) ? User.Identity.Name : "Kimleng90";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Views/Customer/css/plan-details.css" />
+}
+
+<div class="customer-plan-detail-page">
+    <article class="customer-plan-detail-card">
+        <header class="customer-plan-detail-banner">
+            <span class="customer-plan-detail-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg> Official Quotation Inquiry</span>
+            <h2>@Model.Name</h2>
+            <p class="customer-plan-detail-meta">Underwritten by @Model.Provider <span>&bull;</span> Certified Provider Code <span class="customer-plan-code">@Model.PlanCode</span></p>
+        </header>
+        <div class="customer-plan-detail-content">
+            <div class="customer-plan-detail-price"><div><span>Base annual premium</span><strong>$@Model.AnnualPremium.ToString("N2") <small>/ year</small></strong></div><span>@Model.Package package</span></div>
+            <section><h3 class="customer-plan-section-title">Coverage &amp; partner information</h3><p class="customer-plan-description-box">@Model.CoverageDescription</p></section>
+            <section>
+                <h3 class="customer-plan-section-title">Underwriting partner information</h3>
+                <div class="customer-provider-grid">
+                    <div class="customer-provider-fact"><span>Underwriting agency</span><strong>@Model.Provider</strong></div>
+                    <div class="customer-provider-fact"><span>Registration code</span><strong>@Model.PlanCode</strong></div>
+                    <div class="customer-provider-fact"><span>Carrier email</span><a href="mailto:@Model.ProviderEmail">@Model.ProviderEmail</a></div>
+                    <div class="customer-provider-fact"><span>Helpdesk phone</span><a href="tel:@Model.ProviderPhone">@Model.ProviderPhone</a></div>
+                </div>
+            </section>
+            <div class="customer-plan-detail-actions">
+                <a asp-controller="Customer" asp-action="BrowsePlans"><span aria-hidden="true">&larr;</span> Back to Plans</a>
+                <a class="customer-plan-customize" asp-controller="Customer" asp-action="RequestQuotation" asp-route-id="@Model.Id">Customize &amp; Quote <span aria-hidden="true">&rarr;</span></a>
+            </div>
+        </div>
+    </article>
+</div>

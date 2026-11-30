@@ -1,0 +1,76 @@
+@model IReadOnlyList<CustomerInsurancePlan>
+@{
+    ViewData["Title"] = "Browse Plans";
+    ViewData["PageTitle"] = "Explore Insurance Plans";
+    ViewData["ActiveMenu"] = "BrowsePlans";
+    ViewData["Portal"] = "Customer";
+    ViewData["PortalUserName"] = User?.Identity?.IsAuthenticated == true && !string.IsNullOrWhiteSpace(User.Identity.Name) ? User.Identity.Name : "Kimleng90";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Views/Customer/css/plans.css" />
+}
+
+<div class="customer-plans-page">
+    <div class="customer-verified-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg> Verified Policy Catalog</div>
+    <section class="customer-plans-intro">
+        <div>
+            <h2 class="customer-plans-title">Explore Insurance Plans</h2>
+            <p class="customer-plans-description">Browse and customize insurance coverage offered by accredited partner carriers.</p>
+        </div>
+        <a asp-controller="Customer" asp-action="MyQuotations">My Quote Requests</a>
+    </section>
+
+    <section class="customer-plan-filters" aria-label="Filter insurance plans">
+        <label class="customer-plan-search-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="customerPlanSearch" class="customer-plan-search" type="search" placeholder="Search plan name..." aria-label="Search plan name" />
+        </label>
+        <select id="customerPlanCategory" aria-label="Filter by category">
+            <option value="">All Categories</option>
+            @foreach (var category in Model.Select(plan => plan.Category).Distinct())
+            {
+                <option value="@category">@category</option>
+            }
+        </select>
+        <select id="customerPlanPackage" aria-label="Filter by package">
+            <option value="">All Packages</option>
+            @foreach (var package in Model.Select(plan => plan.Package).Distinct())
+            {
+                <option value="@package">@package</option>
+            }
+        </select>
+        <button id="customerPlanFilterButton" class="customer-filter-button" type="button" aria-label="Apply filters">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.5 7.5V19l-3 1v-7.5Z"/></svg>
+        </button>
+    </section>
+
+    <section class="customer-plan-grid" aria-label="Available insurance plans">
+        @foreach (var plan in Model)
+        {
+            var searchText = $"{plan.Name} {plan.Category} {plan.Package} {plan.Provider}";
+            <article class="customer-plan-card" data-plan-card data-category="@plan.Category" data-package="@plan.Package" data-search="@searchText">
+                <header class="customer-plan-card-header">
+                    <div class="customer-plan-badges"><span class="customer-plan-badge">@plan.Category</span><span class="customer-plan-badge">@plan.Package</span></div>
+                    <span class="customer-plan-official">Official Plan</span>
+                </header>
+                <h3 class="customer-plan-card-title">@plan.Name</h3>
+                <p class="customer-plan-provider">Insured by @plan.Provider</p>
+                <p class="customer-plan-copy">@plan.Description</p>
+                <div class="customer-plan-premium">
+                    <div><span class="customer-plan-premium-label">Base annual premium</span><span class="customer-plan-premium-value">$@plan.AnnualPremium.ToString("N2") / yr</span></div>
+                    <span class="customer-plan-shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                </div>
+                <div class="customer-plan-actions">
+                    <a class="customer-plan-quote-link" asp-controller="Customer" asp-action="RequestQuotation" asp-route-id="@plan.Id">Get Quote</a>
+                    <a asp-controller="Customer" asp-action="PlanDetails" asp-route-id="@plan.Id">Details</a>
+                </div>
+            </article>
+        }
+        <p id="customerPlansEmpty" class="customer-plans-empty">No plans match your search. Try another category or search term.</p>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/Views/Customer/js/plans.js"></script>
+}
