@@ -1,0 +1,87 @@
+@{
+    ViewData["Title"] = "Notification Center";
+    ViewData["PageTitle"] = "Notification Center";
+    ViewData["ActiveMenu"] = "Notifications";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Views/Admin/css/notification.css" />
+}
+
+<div class="notif-container">
+    <!-- Top Pill & Header -->
+    <section class="notif-header">
+        <span class="notif-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+            <span>Real-Time Alerts</span>
+        </span>
+
+        <h2 class="notif-title">Notification Center</h2>
+        <p class="notif-subtitle">
+            Real-time alerts, quotation notices, policy issuances, and incident claim updates.
+        </p>
+    </section>
+
+    <!-- Notifications Card -->
+    <section class="notif-card" aria-label="Notifications List">
+        <div class="notif-list" id="notificationsList">
+            <article class="notif-item"
+                     data-notif-item
+                     data-notif-title="New Policy Activated via Bakong KHQR"
+                     data-notif-message="Policy #POL-20261002-1889 has been paid and activated for customer 'Sok Chanleap'."
+                     data-notif-time="Oct 02, 2026 15:34"
+                     data-notif-url="@Url.Action("Index", "Insurance")">
+                <div class="notif-item-body">
+                    <h3 class="notif-item-title">New Policy Activated via Bakong KHQR</h3>
+                    <p class="notif-item-desc">
+                        Policy #POL-20261002-1889 has been paid and activated for customer 'Sok Chanleap'.
+                    </p>
+                    <button type="button" class="notif-detail-btn js-notif-detail">
+                        <span>View Detail</span>
+                        <span aria-hidden="true">&rarr;</span>
+                    </button>
+                </div>
+
+                <div class="notif-item-time">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <polyline points="12 7 12 12 15 14" />
+                    </svg>
+                    <span>Oct 02, 2026 15:34</span>
+                </div>
+            </article>
+        </div>
+
+        <div class="notif-empty is-hidden" id="notifEmptyState">
+            No notifications match your search.
+        </div>
+    </section>
+</div>
+
+<!-- Notification Detail Modal -->
+<div class="modal fade" id="notifDetailModal" tabindex="-1" aria-labelledby="notifDetailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content notif-modal-content">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fs-6 fw-bold" id="notifDetailModalLabel">Notification Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="small text-muted mb-2" id="notifModalTime">Oct 02, 2026 15:34</div>
+                <h6 class="fw-bold mb-2" id="notifModalTitle">New Policy Activated via Bakong KHQR</h6>
+                <p class="small text-secondary mb-0" id="notifModalMessage"></p>
+            </div>
+            <div class="modal-footer border-top">
+                <button type="button" class="btn btn-sm btn-light border" data-bs-dismiss="modal">Close</button>
+                <a class="btn btn-sm btn-primary" id="notifModalActionLink" href="@Url.Action("Index", "Insurance")">Go to Insurance Policies</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Views/Admin/js/notification.js"></script>
+}
