@@ -8,15 +8,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!heading) return;
 
         const userName = heading.getAttribute('data-user-name') || 'System Administrator';
-        const hour = new Date().getHours();
-        let period = 'Good evening';
-
-        if (hour < 12) {
-            period = 'Good morning';
-        } else if (hour < 17) {
-            period = 'Good afternoon';
-        }
-
+        const period = window.IMSGlobal ? window.IMSGlobal.getGreetingPrefix() : 'Good evening';
         heading.textContent = `${period}, ${userName}`;
     }
 
@@ -60,12 +52,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function initDashboardSearch() {
-        const searchInput = document.getElementById('imsGlobalSearch');
-        if (!searchInput) return;
-
         const searchableItems = document.querySelectorAll('[data-searchable]');
-        searchInput.addEventListener('input', function () {
-            const query = searchInput.value.trim().toLowerCase();
+        window.IMSGlobal?.onGlobalSearch(function (query) {
             searchableItems.forEach((item) => {
                 const hay = (item.getAttribute('data-searchable') || '') + ' ' + (item.textContent || '');
                 const matches = !query || hay.toLowerCase().includes(query);

@@ -5,13 +5,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const nameInput = document.getElementById('categoryNameInput');
     const descInput = document.getElementById('categoryDescInput');
     const plansInput = document.getElementById('categoryPlansInput');
-    const searchInput = document.getElementById('imsGlobalSearch');
-
-    function escapeHtml(value) {
-        const div = document.createElement('div');
-        div.textContent = value;
-        return div.innerHTML;
-    }
 
     form?.addEventListener('submit', function (event) {
         event.preventDefault();
@@ -23,6 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!name || !desc) return;
 
+        const esc = window.IMSGlobal.escapeHtml;
         const article = document.createElement('article');
         article.className = 'types-card';
         article.setAttribute('data-category-card', '');
@@ -36,8 +30,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 </span>
                 <span class="types-plan-badge">${plans} Plans</span>
             </div>
-            <h3 class="types-card-title">${escapeHtml(name)}</h3>
-            <p class="types-card-desc">${escapeHtml(desc)}</p>
+            <h3 class="types-card-title">${esc(name)}</h3>
+            <p class="types-card-desc">${esc(desc)}</p>
         `;
         grid.appendChild(article);
 
@@ -48,12 +42,10 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    searchInput?.addEventListener('input', function () {
-        const query = searchInput.value.trim().toLowerCase();
-        const cards = grid?.querySelectorAll('[data-category-card]') || [];
-        cards.forEach((card) => {
-            const text = (card.textContent || '').toLowerCase();
-            card.style.display = !query || text.includes(query) ? '' : 'none';
+    window.IMSGlobal?.onGlobalSearch(function (query) {
+        window.IMSGlobal.filterCollection({
+            items: grid?.querySelectorAll('[data-category-card]'),
+            query: query
         });
     });
 });

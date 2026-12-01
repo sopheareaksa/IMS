@@ -21,9 +21,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const passwordInput = document.getElementById('regPassword');
     const passwordReq = document.getElementById('regPasswordReq');
-    const toggleBtn = document.getElementById('toggleRegPasswordBtn');
-    const eyeOpen = document.getElementById('regEyeOpen');
-    const eyeClosed = document.getElementById('regEyeClosed');
     const dobInput = document.getElementById('regDob');
 
     function setAccountType(type) {
@@ -81,16 +78,12 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    if (toggleBtn && passwordInput) {
-        toggleBtn.addEventListener('click', function () {
-            const isPassword = passwordInput.type === 'password';
-            passwordInput.type = isPassword ? 'text' : 'password';
-            toggleBtn.setAttribute('aria-pressed', String(isPassword));
-            toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
-            eyeOpen?.classList.toggle('is-hidden', isPassword);
-            eyeClosed?.classList.toggle('is-hidden', !isPassword);
-        });
-    }
+    window.IMSGlobal?.bindPasswordToggle({
+        button: document.getElementById('toggleRegPasswordBtn'),
+        input: passwordInput,
+        eyeOpen: document.getElementById('regEyeOpen'),
+        eyeClosed: document.getElementById('regEyeClosed')
+    });
 
     if (dobInput) {
         dobInput.addEventListener('focus', function () {

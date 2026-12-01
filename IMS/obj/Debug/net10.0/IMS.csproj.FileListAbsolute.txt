@@ -292,7 +292,6 @@ D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\IMS.pdb
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\IMS.genruntimeconfig.cache
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\ref\IMS.dll
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\IMS.sourcelink.json
-D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\pyw5i0zp5y-{0}-rjh7j4duc6-rjh7j4duc6.gz
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\ewa8amudze-{0}-qs805lv8tz-qs805lv8tz.gz
 D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\ynwqc5247o-{0}-qs805lv8tz-qs805lv8tz.gz
 C:\Users\Sensok PrimarySchool\.gemini\antigravity\brain\81653392-5621-4cdb-9831-6bf8b5e330ef\scratch\ims_out\appsettings.Development.json
@@ -616,3 +615,4 @@ C:\Users\USer\source\repos\IMS\IMS\obj\Debug\net10.0\refint\IMS.dll
 C:\Users\USer\source\repos\IMS\IMS\obj\Debug\net10.0\IMS.pdb
 C:\Users\USer\source\repos\IMS\IMS\obj\Debug\net10.0\IMS.genruntimeconfig.cache
 C:\Users\USer\source\repos\IMS\IMS\obj\Debug\net10.0\ref\IMS.dll
+D:\Lesson-Intern\IMS\IMS\obj\Debug\net10.0\compressed\pyw5i0zp5y-{0}-mrf1qivcyy-mrf1qivcyy.gz

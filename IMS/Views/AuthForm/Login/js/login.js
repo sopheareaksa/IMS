@@ -4,20 +4,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const passwordInput = document.getElementById('loginPassword');
     const identifierError = document.getElementById('identifierError');
     const passwordError = document.getElementById('passwordError');
-    const toggleBtn = document.getElementById('togglePasswordBtn');
-    const eyeOpen = document.getElementById('eyeIconOpen');
-    const eyeClosed = document.getElementById('eyeIconClosed');
 
-    if (toggleBtn && passwordInput) {
-        toggleBtn.addEventListener('click', function () {
-            const isPassword = passwordInput.type === 'password';
-            passwordInput.type = isPassword ? 'text' : 'password';
-            toggleBtn.setAttribute('aria-pressed', String(isPassword));
-            toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
-            eyeOpen?.classList.toggle('is-hidden', isPassword);
-            eyeClosed?.classList.toggle('is-hidden', !isPassword);
-        });
-    }
+    window.IMSGlobal?.bindPasswordToggle({
+        button: document.getElementById('togglePasswordBtn'),
+        input: passwordInput,
+        eyeOpen: document.getElementById('eyeIconOpen'),
+        eyeClosed: document.getElementById('eyeIconClosed')
+    });
 
     function clearError(input, errorEl) {
         input?.classList.remove('is-invalid');

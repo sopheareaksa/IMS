@@ -22,29 +22,28 @@ document.addEventListener('DOMContentLoaded', function () {
         const selectedCategory = (categoryFilter?.value || 'all').toLowerCase();
         const selectedPackage = (packageFilter?.value || 'all').toLowerCase();
 
-        let visibleCount = 0;
+        window.IMSGlobal?.filterCollection({
+            items: cards,
+            emptyEl: emptyState,
+            emptyClass: 'is-hidden',
+            predicate: function (card) {
+                const name = (card.dataset.planName || '').toLowerCase();
+                const cat = (card.dataset.category || '').toLowerCase();
+                const pkg = (card.dataset.package || '').toLowerCase();
+                const text = (card.textContent || '').toLowerCase();
 
-        cards.forEach((card) => {
-            const name = (card.dataset.planName || '').toLowerCase();
-            const cat = (card.dataset.category || '').toLowerCase();
-            const pkg = (card.dataset.package || '').toLowerCase();
-            const text = (card.textContent || '').toLowerCase();
+                const matchLocal = !localQuery || name.includes(localQuery) || text.includes(localQuery);
+                const matchTop = !topQuery || text.includes(topQuery);
+                const matchCat = selectedCategory === 'all' || cat === selectedCategory;
+                const matchPkg = selectedPackage === 'all' || pkg === selectedPackage;
 
-            const matchLocal = !localQuery || name.includes(localQuery) || text.includes(localQuery);
-            const matchTop = !topQuery || text.includes(topQuery);
-            const matchCat = selectedCategory === 'all' || cat === selectedCategory;
-            const matchPkg = selectedPackage === 'all' || pkg === selectedPackage;
-
-            const visible = matchLocal && matchTop && matchCat && matchPkg;
-            card.style.display = visible ? '' : 'none';
-            if (visible) visibleCount++;
+                return matchLocal && matchTop && matchCat && matchPkg;
+            }
         });
-
-        emptyState?.classList.toggle('is-hidden', visibleCount > 0);
     }
 
     searchInput?.addEventListener('input', applyFilters);
-    globalSearch?.addEventListener('input', applyFilters);
+    window.IMSGlobal?.onGlobalSearch(applyFilters);
     categoryFilter?.addEventListener('change', applyFilters);
     packageFilter?.addEventListener('change', applyFilters);
     applyBtn?.addEventListener('click', applyFilters);

@@ -4,12 +4,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const recordsBadge = document.getElementById('staffRecordsBadge');
     const agencyFilter = document.getElementById('staffAgencyFilter');
     const selectionPill = document.getElementById('staffSelectionPill');
-    const selectionHint = document.getElementById('staffSelectionHint');
 
     const btnEdit = document.getElementById('btnEditStaff');
     const btnToggleAlerts = document.getElementById('btnToggleAlerts');
     const btnRemove = document.getElementById('btnRemoveStaff');
-    const actionButtons = [btnEdit, btnToggleAlerts, btnRemove];
 
     const addStaffTrigger = document.getElementById('btnAddStaffModal');
     const modalEl = document.getElementById('staffFormModal');
@@ -23,18 +21,37 @@ document.addEventListener('DOMContentLoaded', function () {
     const alertsSelect = document.getElementById('staffAlerts');
     const statusSelect = document.getElementById('staffStatus');
 
-    let selectedRow = null;
+    const selector = window.IMSGlobal?.createTableSelector({
+        tbody: tbody,
+        rowSelector: 'tr.staff-data-row',
+        selectionPill: selectionPill,
+        selectionHint: document.getElementById('staffSelectionHint'),
+        defaultPillText: 'No staff selected',
+        defaultHintText: 'Select a staff member from the table to perform actions',
+        selectedHintText: 'Ready to edit, toggle alerts, or remove staff',
+        actionButtons: [btnEdit, btnToggleAlerts, btnRemove],
+        getSelectionLabel: function (row) {
+            return row.dataset.name || 'Staff selected';
+        }
+    });
 
-    function updateCounts() {
+    function applyFilters() {
+        const agency = (agencyFilter?.value || 'all').toLowerCase();
+        const query = (document.getElementById('imsGlobalSearch')?.value || '').trim().toLowerCase();
         const rows = Array.from(tbody?.querySelectorAll('tr.staff-data-row') || []);
-        const visibleRows = rows.filter((row) => row.style.display !== 'none');
 
-        if (emptyRow) {
-            emptyRow.style.display = visibleRows.length === 0 ? '' : 'none';
-        }
-        if (recordsBadge) {
-            recordsBadge.textContent = `${visibleRows.length} ${visibleRows.length === 1 ? 'record' : 'records'}`;
-        }
+        window.IMSGlobal?.filterCollection({
+            items: rows,
+            query: query,
+            emptyEl: emptyRow,
+            countBadgeEl: recordsBadge,
+            predicate: function (row, q) {
+                const rowCompany = (row.dataset.company || '').toLowerCase();
+                const matchesAgency = agency === 'all' || rowCompany === agency;
+                const matchesQuery = !q || (row.textContent || '').toLowerCase().includes(q);
+                return matchesAgency && matchesQuery;
+            }
+        });
 
         const allOption = agencyFilter?.querySelector('option[value="all"]');
         if (allOption) {
@@ -42,65 +59,8 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    function setSelectedRow(row) {
-        if (selectedRow) {
-            selectedRow.classList.remove('is-selected');
-        }
-
-        if (!row || selectedRow === row) {
-            selectedRow = null;
-            if (selectionPill) {
-                selectionPill.textContent = 'No staff selected';
-                selectionPill.classList.remove('has-selection');
-            }
-            if (selectionHint) {
-                selectionHint.textContent = 'Select a staff member from the table to perform actions';
-            }
-            actionButtons.forEach((btn) => {
-                if (btn) btn.disabled = true;
-            });
-            return;
-        }
-
-        selectedRow = row;
-        selectedRow.classList.add('is-selected');
-
-        if (selectionPill) {
-            selectionPill.textContent = selectedRow.dataset.name || 'Staff selected';
-            selectionPill.classList.add('has-selection');
-        }
-        if (selectionHint) {
-            selectionHint.textContent = 'Ready to edit, toggle alerts, or remove staff';
-        }
-        actionButtons.forEach((btn) => {
-            if (btn) btn.disabled = false;
-        });
-    }
-
-    function applyFilters() {
-        const agency = (agencyFilter?.value || 'all').toLowerCase();
-        const query = (document.getElementById('imsGlobalSearch')?.value || '').trim().toLowerCase();
-        const rows = tbody?.querySelectorAll('tr.staff-data-row') || [];
-
-        rows.forEach((row) => {
-            const rowCompany = (row.dataset.company || '').toLowerCase();
-            const rowText = (row.textContent || '').toLowerCase();
-            const matchesAgency = agency === 'all' || rowCompany === agency;
-            const matchesQuery = !query || rowText.includes(query);
-            row.style.display = matchesAgency && matchesQuery ? '' : 'none';
-        });
-
-        updateCounts();
-    }
-
-    tbody?.addEventListener('click', function (event) {
-        const row = event.target.closest('tr.staff-data-row');
-        if (!row) return;
-        setSelectedRow(row);
-    });
-
     agencyFilter?.addEventListener('change', applyFilters);
-    document.getElementById('imsGlobalSearch')?.addEventListener('input', applyFilters);
+    window.IMSGlobal?.onGlobalSearch(applyFilters);
 
     addStaffTrigger?.addEventListener('click', function () {
         if (editModeInput) editModeInput.value = 'add';
@@ -110,6 +70,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     btnEdit?.addEventListener('click', function () {
+        const selectedRow = selector?.getSelected();
         if (!selectedRow || !modalEl || typeof bootstrap === 'undefined') return;
         if (editModeInput) editModeInput.value = 'edit';
         if (modalTitle) modalTitle.textContent = 'Edit Staff Member';
@@ -124,6 +85,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     btnToggleAlerts?.addEventListener('click', function () {
+        const selectedRow = selector?.getSelected();
         if (!selectedRow) return;
         const nextAlerts = selectedRow.dataset.alerts === 'Enabled' ? 'Paused' : 'Enabled';
         selectedRow.dataset.alerts = nextAlerts;
@@ -137,14 +99,15 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     btnRemove?.addEventListener('click', function () {
+        const selectedRow = selector?.getSelected();
         if (!selectedRow) return;
-        const toRemove = selectedRow;
-        setSelectedRow(null);
-        toRemove.remove();
-        updateCounts();
+        selector?.clear();
+        selectedRow.remove();
+        applyFilters();
     });
 
     function buildRowHtml(data) {
+        const esc = window.IMSGlobal.escapeHtml;
         const alertBadge = data.alerts === 'Enabled'
             ? 'bg-primary-subtle text-primary'
             : 'bg-secondary-subtle text-secondary';
@@ -154,19 +117,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
         return `
             <td class="text-center text-primary">&bull;</td>
-            <td data-col="name" class="fw-semibold text-dark">${escapeHtml(data.name)}</td>
-            <td data-col="email">${escapeHtml(data.email)}</td>
-            <td data-col="company">${escapeHtml(data.company)}</td>
-            <td data-col="agent">${escapeHtml(data.agent || '—')}</td>
-            <td data-col="alerts"><span class="badge ${alertBadge}">${escapeHtml(data.alerts)}</span></td>
-            <td data-col="status" class="text-end"><span class="badge ${statusBadge}">${escapeHtml(data.status)}</span></td>
+            <td data-col="name" class="fw-semibold text-dark">${esc(data.name)}</td>
+            <td data-col="email">${esc(data.email)}</td>
+            <td data-col="company">${esc(data.company)}</td>
+            <td data-col="agent">${esc(data.agent || '—')}</td>
+            <td data-col="alerts"><span class="badge ${alertBadge}">${esc(data.alerts)}</span></td>
+            <td data-col="status" class="text-end"><span class="badge ${statusBadge}">${esc(data.status)}</span></td>
         `;
-    }
-
-    function escapeHtml(value) {
-        const div = document.createElement('div');
-        div.textContent = value;
-        return div.innerHTML;
     }
 
     staffForm?.addEventListener('submit', function (event) {
@@ -184,24 +141,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!data.name || !data.email) return;
 
+        const selectedRow = selector?.getSelected();
         if (editModeInput?.value === 'edit' && selectedRow) {
-            selectedRow.dataset.name = data.name;
-            selectedRow.dataset.email = data.email;
-            selectedRow.dataset.company = data.company;
-            selectedRow.dataset.agent = data.agent;
-            selectedRow.dataset.alerts = data.alerts;
-            selectedRow.dataset.status = data.status;
+            Object.assign(selectedRow.dataset, data);
             selectedRow.innerHTML = buildRowHtml(data);
             if (selectionPill) selectionPill.textContent = data.name;
         } else {
             const tr = document.createElement('tr');
             tr.className = 'staff-data-row';
-            tr.dataset.name = data.name;
-            tr.dataset.email = data.email;
-            tr.dataset.company = data.company;
-            tr.dataset.agent = data.agent;
-            tr.dataset.alerts = data.alerts;
-            tr.dataset.status = data.status;
+            Object.assign(tr.dataset, data);
             tr.innerHTML = buildRowHtml(data);
             tbody.appendChild(tr);
 
@@ -219,5 +167,5 @@ document.addEventListener('DOMContentLoaded', function () {
         applyFilters();
     });
 
-    updateCounts();
+    applyFilters();
 });

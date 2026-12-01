@@ -3,12 +3,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const emptyRow = document.getElementById('prodEmptyRow');
     const totalsBadge = document.getElementById('prodTotalsBadge');
     const selectionPill = document.getElementById('prodSelectionPill');
-    const selectionHint = document.getElementById('prodSelectionHint');
 
     const btnEdit = document.getElementById('btnEditPlan');
     const btnToggleStatus = document.getElementById('btnTogglePlanStatus');
     const btnRemove = document.getElementById('btnRemovePlan');
-    const actionButtons = [btnEdit, btnToggleStatus, btnRemove];
 
     const addTrigger = document.getElementById('btnAddPlanModal');
     const modalEl = document.getElementById('planFormModal');
@@ -21,72 +19,31 @@ document.addEventListener('DOMContentLoaded', function () {
     const premiumInput = document.getElementById('planPremium');
     const statusSelect = document.getElementById('planStatus');
 
-    let selectedRow = null;
-
-    function updateCounts() {
-        const rows = Array.from(tbody?.querySelectorAll('tr.prod-data-row') || []);
-        const visibleRows = rows.filter((row) => row.style.display !== 'none');
-
-        if (emptyRow) {
-            emptyRow.style.display = visibleRows.length === 0 ? '' : 'none';
+    const selector = window.IMSGlobal?.createTableSelector({
+        tbody: tbody,
+        rowSelector: 'tr.prod-data-row',
+        selectionPill: selectionPill,
+        selectionHint: document.getElementById('prodSelectionHint'),
+        defaultPillText: 'No plan selected',
+        defaultHintText: 'Select an insurance plan from the table to perform actions',
+        selectedHintText: 'Ready to edit, toggle status, or remove plan',
+        actionButtons: [btnEdit, btnToggleStatus, btnRemove],
+        getSelectionLabel: function (row) {
+            return row.dataset.name || 'Plan selected';
         }
-        if (totalsBadge) {
-            totalsBadge.textContent = `${visibleRows.length} Totals`;
-        }
-    }
-
-    function setSelectedRow(row) {
-        if (selectedRow) {
-            selectedRow.classList.remove('is-selected');
-        }
-
-        if (!row || selectedRow === row) {
-            selectedRow = null;
-            if (selectionPill) {
-                selectionPill.textContent = 'No plan selected';
-                selectionPill.classList.remove('has-selection');
-            }
-            if (selectionHint) {
-                selectionHint.textContent = 'Select an insurance plan from the table to perform actions';
-            }
-            actionButtons.forEach((btn) => {
-                if (btn) btn.disabled = true;
-            });
-            return;
-        }
-
-        selectedRow = row;
-        selectedRow.classList.add('is-selected');
-
-        if (selectionPill) {
-            selectionPill.textContent = selectedRow.dataset.name || 'Plan selected';
-            selectionPill.classList.add('has-selection');
-        }
-        if (selectionHint) {
-            selectionHint.textContent = 'Ready to edit, toggle status, or remove plan';
-        }
-        actionButtons.forEach((btn) => {
-            if (btn) btn.disabled = false;
-        });
-    }
-
-    function applyFilter() {
-        const query = (document.getElementById('imsGlobalSearch')?.value || '').trim().toLowerCase();
-        const rows = tbody?.querySelectorAll('tr.prod-data-row') || [];
-        rows.forEach((row) => {
-            const text = (row.textContent || '').toLowerCase();
-            row.style.display = !query || text.includes(query) ? '' : 'none';
-        });
-        updateCounts();
-    }
-
-    tbody?.addEventListener('click', function (event) {
-        const row = event.target.closest('tr.prod-data-row');
-        if (!row) return;
-        setSelectedRow(row);
     });
 
-    document.getElementById('imsGlobalSearch')?.addEventListener('input', applyFilter);
+    function applyFilter(query) {
+        window.IMSGlobal?.filterCollection({
+            items: tbody?.querySelectorAll('tr.prod-data-row'),
+            query: query || '',
+            emptyEl: emptyRow,
+            countBadgeEl: totalsBadge,
+            countFormat: 'totals'
+        });
+    }
+
+    window.IMSGlobal?.onGlobalSearch(applyFilter);
 
     addTrigger?.addEventListener('click', function () {
         if (editModeInput) editModeInput.value = 'add';
@@ -96,6 +53,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     btnEdit?.addEventListener('click', function () {
+        const selectedRow = selector?.getSelected();
         if (!selectedRow || !modalEl || typeof bootstrap === 'undefined') return;
         if (editModeInput) editModeInput.value = 'edit';
         if (modalTitle) modalTitle.textContent = 'Edit Insurance Plan';
@@ -109,33 +67,25 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     btnToggleStatus?.addEventListener('click', function () {
+        const selectedRow = selector?.getSelected();
         if (!selectedRow) return;
         const nextStatus = selectedRow.dataset.status === 'Published' ? 'Draft' : 'Published';
-        selectedRow.dataset.status = nextStatus;
-        const statusCell = selectedRow.querySelector('[data-col="status"]');
-        if (statusCell) {
-            const badgeClass = nextStatus === 'Published'
-                ? 'bg-success-subtle text-success'
-                : 'bg-secondary-subtle text-secondary';
-            statusCell.innerHTML = `<span class="badge ${badgeClass}">${nextStatus}</span>`;
-        }
+        const badgeClass = nextStatus === 'Published'
+            ? 'bg-success-subtle text-success'
+            : 'bg-secondary-subtle text-secondary';
+        window.IMSGlobal?.setRowStatusBadge(selectedRow, nextStatus, badgeClass);
     });
 
     btnRemove?.addEventListener('click', function () {
+        const selectedRow = selector?.getSelected();
         if (!selectedRow) return;
-        const toRemove = selectedRow;
-        setSelectedRow(null);
-        toRemove.remove();
-        updateCounts();
+        selector?.clear();
+        selectedRow.remove();
+        applyFilter(document.getElementById('imsGlobalSearch')?.value || '');
     });
 
-    function escapeHtml(value) {
-        const div = document.createElement('div');
-        div.textContent = value;
-        return div.innerHTML;
-    }
-
     function buildRowHtml(data) {
+        const esc = window.IMSGlobal.escapeHtml;
         const badgeClass = data.status === 'Published'
             ? 'bg-success-subtle text-success'
             : 'bg-secondary-subtle text-secondary';
@@ -146,11 +96,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
         return `
             <td class="text-center text-primary">&bull;</td>
-            <td data-col="name" class="fw-semibold text-dark">${escapeHtml(data.name)}</td>
-            <td data-col="category">${escapeHtml(data.category)}</td>
-            <td data-col="carrier">${escapeHtml(data.carrier)}</td>
+            <td data-col="name" class="fw-semibold text-dark">${esc(data.name)}</td>
+            <td data-col="category">${esc(data.category)}</td>
+            <td data-col="carrier">${esc(data.carrier)}</td>
             <td data-col="premium">$${formattedPremium}</td>
-            <td data-col="status" class="text-end"><span class="badge ${badgeClass}">${escapeHtml(data.status)}</span></td>
+            <td data-col="status" class="text-end"><span class="badge ${badgeClass}">${esc(data.status)}</span></td>
         `;
     }
 
@@ -168,22 +118,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (!data.name || !data.category) return;
 
+        const selectedRow = selector?.getSelected();
         if (editModeInput?.value === 'edit' && selectedRow) {
-            selectedRow.dataset.name = data.name;
-            selectedRow.dataset.category = data.category;
-            selectedRow.dataset.carrier = data.carrier;
-            selectedRow.dataset.premium = data.premium;
-            selectedRow.dataset.status = data.status;
+            Object.assign(selectedRow.dataset, data);
             selectedRow.innerHTML = buildRowHtml(data);
             if (selectionPill) selectionPill.textContent = data.name;
         } else {
             const tr = document.createElement('tr');
             tr.className = 'prod-data-row';
-            tr.dataset.name = data.name;
-            tr.dataset.category = data.category;
-            tr.dataset.carrier = data.carrier;
-            tr.dataset.premium = data.premium;
-            tr.dataset.status = data.status;
+            Object.assign(tr.dataset, data);
             tr.innerHTML = buildRowHtml(data);
             tbody.appendChild(tr);
         }
@@ -191,8 +134,8 @@ document.addEventListener('DOMContentLoaded', function () {
         if (modalEl && typeof bootstrap !== 'undefined') {
             bootstrap.Modal.getInstance(modalEl)?.hide();
         }
-        applyFilter();
+        applyFilter(document.getElementById('imsGlobalSearch')?.value || '');
     });
 
-    updateCounts();
+    applyFilter('');
 });

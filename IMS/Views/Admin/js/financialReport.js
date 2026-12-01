@@ -38,24 +38,23 @@ document.addEventListener('DOMContentLoaded', function () {
         const selectedCarrier = (carrierFilter?.value || 'all').toLowerCase();
         const localQuery = (partnerSearch?.value || '').trim().toLowerCase();
         const topQuery = (globalSearch?.value || '').trim().toLowerCase();
-        const rows = Array.from(tbody?.querySelectorAll('tr.fin-data-row') || []);
 
-        let visibleCount = 0;
-        rows.forEach((row) => {
-            const company = (row.dataset.company || '').toLowerCase();
-            const text = (row.textContent || '').toLowerCase();
-            const matchesCarrier = selectedCarrier === 'all' || company === selectedCarrier;
-            const matchesLocal = !localQuery || text.includes(localQuery);
-            const matchesGlobal = !topQuery || text.includes(topQuery);
-            const visible = matchesCarrier && matchesLocal && matchesGlobal;
-            row.style.display = visible ? '' : 'none';
-            if (visible) visibleCount++;
+        window.IMSGlobal?.filterCollection({
+            items: tbody?.querySelectorAll('tr.fin-data-row'),
+            emptyEl: emptyRow,
+            emptyClass: 'is-hidden',
+            predicate: function (row) {
+                const company = (row.dataset.company || '').toLowerCase();
+                const text = (row.textContent || '').toLowerCase();
+                const matchesCarrier = selectedCarrier === 'all' || company === selectedCarrier;
+                const matchesLocal = !localQuery || text.includes(localQuery);
+                const matchesGlobal = !topQuery || text.includes(topQuery);
+                return matchesCarrier && matchesLocal && matchesGlobal;
+            }
         });
-
-        emptyRow?.classList.toggle('is-hidden', visibleCount > 0);
     }
 
     carrierFilter?.addEventListener('change', filterPartnerRows);
     partnerSearch?.addEventListener('input', filterPartnerRows);
-    globalSearch?.addEventListener('input', filterPartnerRows);
+    window.IMSGlobal?.onGlobalSearch(filterPartnerRows);
 });

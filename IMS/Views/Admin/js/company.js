@@ -1,85 +1,43 @@
 document.addEventListener('DOMContentLoaded', function () {
     const tbody = document.getElementById('carrierTableBody');
-    const selectionPill = document.getElementById('compSelectionPill');
-    const selectionHint = document.getElementById('compSelectionHint');
-
     const btnApprove = document.getElementById('btnApprovePartner');
     const btnReject = document.getElementById('btnRejectPartner');
     const btnSuspend = document.getElementById('btnSuspendPartner');
     const btnCommission = document.getElementById('btnEditCommission');
-    const actionButtons = [btnApprove, btnReject, btnSuspend, btnCommission];
 
     const commissionModalEl = document.getElementById('editCommissionModal');
     const commissionForm = document.getElementById('editCommissionForm');
     const commissionCompanyLabel = document.getElementById('commissionCompanyLabel');
     const commissionRateInput = document.getElementById('commissionRateInput');
 
-    let selectedRow = null;
-
-    function updateSelectionState(row) {
-        if (selectedRow) {
-            selectedRow.classList.remove('is-selected');
+    const selector = window.IMSGlobal?.createTableSelector({
+        tbody: tbody,
+        rowSelector: 'tr.comp-data-row',
+        selectionPill: document.getElementById('compSelectionPill'),
+        selectionHint: document.getElementById('compSelectionHint'),
+        defaultPillText: 'No company selected',
+        defaultHintText: 'Select a carrier company row to execute actions',
+        selectedHintText: 'Ready to execute partner action',
+        actionButtons: [btnApprove, btnReject, btnSuspend, btnCommission],
+        getSelectionLabel: function (row) {
+            return row.dataset.companyName || 'Selected company';
         }
-
-        if (selectedRow === row || !row) {
-            selectedRow = null;
-            if (selectionPill) {
-                selectionPill.textContent = 'No company selected';
-                selectionPill.classList.remove('has-selection');
-            }
-            if (selectionHint) {
-                selectionHint.textContent = 'Select a carrier company row to execute actions';
-            }
-            actionButtons.forEach((btn) => {
-                if (btn) btn.disabled = true;
-            });
-            return;
-        }
-
-        selectedRow = row;
-        selectedRow.classList.add('is-selected');
-
-        const companyName = selectedRow.dataset.companyName || 'Selected company';
-        if (selectionPill) {
-            selectionPill.textContent = companyName;
-            selectionPill.classList.add('has-selection');
-        }
-        if (selectionHint) {
-            selectionHint.textContent = 'Ready to execute partner action';
-        }
-        actionButtons.forEach((btn) => {
-            if (btn) btn.disabled = false;
-        });
-    }
-
-    tbody?.addEventListener('click', function (event) {
-        const row = event.target.closest('tr.comp-data-row');
-        if (!row) return;
-        updateSelectionState(row);
     });
 
-    function setRowStatus(statusLabel, badgeClass) {
-        if (!selectedRow) return;
-        const statusCell = selectedRow.querySelector('[data-col="status"]');
-        if (statusCell) {
-            statusCell.innerHTML = `<span class="badge ${badgeClass}">${statusLabel}</span>`;
-        }
-        selectedRow.dataset.status = statusLabel;
-    }
-
     btnApprove?.addEventListener('click', function () {
-        setRowStatus('Approved', 'bg-success-subtle text-success');
+        window.IMSGlobal?.setRowStatusBadge(selector?.getSelected(), 'Approved', 'bg-success-subtle text-success');
     });
 
     btnReject?.addEventListener('click', function () {
-        setRowStatus('Rejected', 'bg-danger-subtle text-danger');
+        window.IMSGlobal?.setRowStatusBadge(selector?.getSelected(), 'Rejected', 'bg-danger-subtle text-danger');
     });
 
     btnSuspend?.addEventListener('click', function () {
-        setRowStatus('Suspended', 'bg-secondary-subtle text-secondary');
+        window.IMSGlobal?.setRowStatusBadge(selector?.getSelected(), 'Suspended', 'bg-secondary-subtle text-secondary');
     });
 
     btnCommission?.addEventListener('click', function () {
+        const selectedRow = selector?.getSelected();
         if (!selectedRow || !commissionModalEl || typeof bootstrap === 'undefined') return;
         if (commissionCompanyLabel) {
             commissionCompanyLabel.textContent = selectedRow.dataset.companyName || 'Carrier Company';
@@ -87,12 +45,12 @@ document.addEventListener('DOMContentLoaded', function () {
         if (commissionRateInput) {
             commissionRateInput.value = selectedRow.dataset.commission || '10';
         }
-        const modal = bootstrap.Modal.getOrCreateInstance(commissionModalEl);
-        modal.show();
+        bootstrap.Modal.getOrCreateInstance(commissionModalEl).show();
     });
 
     commissionForm?.addEventListener('submit', function (event) {
         event.preventDefault();
+        const selectedRow = selector?.getSelected();
         if (!selectedRow || !commissionRateInput) return;
 
         const rate = parseFloat(commissionRateInput.value);
@@ -109,13 +67,10 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    const searchInput = document.getElementById('imsGlobalSearch');
-    searchInput?.addEventListener('input', function () {
-        const query = searchInput.value.trim().toLowerCase();
-        const rows = tbody?.querySelectorAll('tr.comp-data-row') || [];
-        rows.forEach((row) => {
-            const text = (row.textContent || '').toLowerCase();
-            row.style.display = !query || text.includes(query) ? '' : 'none';
+    window.IMSGlobal?.onGlobalSearch(function (query) {
+        window.IMSGlobal.filterCollection({
+            items: tbody?.querySelectorAll('tr.comp-data-row'),
+            query: query
         });
     });
 });

@@ -22,6 +22,17 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
+// Serve project-wide helpers under Global/js.
+var globalJsRoot = Path.Combine(app.Environment.ContentRootPath, "Global", "js");
+if (Directory.Exists(globalJsRoot))
+{
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        FileProvider = new PhysicalFileProvider(globalJsRoot),
+        RequestPath = "/Global/js"
+    });
+}
+
 // Serve only css/js subdirectories anywhere under Views (never expose .cshtml files).
 var viewsRoot = Path.Combine(app.Environment.ContentRootPath, "Views");
 if (Directory.Exists(viewsRoot))
