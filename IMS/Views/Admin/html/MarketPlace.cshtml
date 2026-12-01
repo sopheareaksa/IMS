@@ -1,0 +1,157 @@
+@{
+    ViewData["Title"] = "Explore Insurance Plans";
+    ViewData["PageTitle"] = "Explore Insurance Plans";
+    ViewData["ActiveMenu"] = "Marketplace";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Views/Admin/css/marketPlace.css" />
+}
+
+<div class="mp-container">
+    <!-- Top Pill & Header -->
+    <section class="mp-header">
+        <span class="mp-verify-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+            </svg>
+            <span>Verify Policies Catalog</span>
+        </span>
+
+        <h2 class="mp-title">Explore Insurance Plans</h2>
+        <p class="mp-subtitle">
+            Browse and customize insurance coverage offered by our accredited partner carriers.
+        </p>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section class="mp-filter-card" aria-label="Filter Insurance Plans">
+        <div class="mp-search-wrap">
+            <span class="mp-search-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                </svg>
+            </span>
+            <input type="search" id="mpSearchInput" class="mp-search-input" placeholder="Search plan name..." aria-label="Search plan name" />
+        </div>
+
+        <select id="mpCategoryFilter" class="mp-select" aria-label="All Categories">
+            <option value="all" selected>All Categories</option>
+            <option value="Moto / Vehicle Insurance">Moto / Vehicle Insurance</option>
+            <option value="Health Insurance">Health Insurance</option>
+            <option value="Life Insurance">Life Insurance</option>
+        </select>
+
+        <select id="mpPackageFilter" class="mp-select" aria-label="All Packages">
+            <option value="all" selected>All Packages</option>
+            <option value="Official Host">Official Host</option>
+            <option value="Partner Carrier">Partner Carrier</option>
+        </select>
+
+        <button type="button" class="mp-filter-btn" id="mpApplyFilterBtn" title="Apply Filters" aria-label="Apply Filters">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+            </svg>
+        </button>
+    </section>
+
+    <!-- Plans Grid -->
+    <section class="mp-grid" id="mpPlansGrid" aria-label="Available Insurance Plans">
+        @for (var i = 0; i < 3; i++)
+        {
+            <article class="mp-card"
+                     data-plan-card
+                     data-plan-name="InsureHub Total Auto Shield"
+                     data-category="Moto / Vehicle Insurance"
+                     data-package="Official Host"
+                     data-provider="InsureHub Direct Protection"
+                     data-premium="280.00$/yr"
+                     data-desc="Comprehensive auto insurance including collision, theft, third-party liability, and roadside assistance.">
+                <div class="mp-card-badges">
+                    <span class="mp-cat-pill">Moto / Vehicle Insurance</span>
+                    <span class="mp-host-pill">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <path d="m9 12 2 2 4-4" />
+                        </svg>
+                        <span>Official Host</span>
+                    </span>
+                </div>
+
+                <h3 class="mp-card-title">InsureHub Total Auto Shield</h3>
+                <div class="mp-card-provider">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                        <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                        <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                    </svg>
+                    <span>InsureHub Direct Protection</span>
+                </div>
+
+                <hr class="mp-card-divider" />
+
+                <p class="mp-card-desc">
+                    Comprehensive auto insurance including collision, theft, third-party liability, and roadside assistance.
+                </p>
+
+                <div class="mp-premium-box">
+                    <div>
+                        <div class="mp-premium-label">BASE ANNUAL PREMIUM</div>
+                        <div class="mp-premium-value">280.00$/yr</div>
+                    </div>
+                    <span class="mp-premium-shield" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <line x1="12" x2="12" y1="8" y2="12" />
+                            <line x1="12" x2="12.01" y1="15.5" y2="15.5" />
+                        </svg>
+                    </span>
+                </div>
+
+                <div class="mp-card-actions">
+                    <button type="button" class="mp-btn mp-btn-primary js-get-quote">Get Quote</button>
+                    <button type="button" class="mp-btn mp-btn-outline js-view-detail">Detail</button>
+                </div>
+            </article>
+        }
+    </section>
+
+    <div class="mp-empty is-hidden" id="mpEmptyState">
+        No insurance plans match your current filter criteria.
+    </div>
+</div>
+
+<!-- Plan Detail / Quote Modal -->
+<div class="modal fade" id="mpPlanModal" tabindex="-1" aria-labelledby="mpPlanModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content mp-modal-content">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fs-6 fw-bold" id="mpPlanModalLabel">Plan Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-2">
+                    <span class="badge bg-primary-subtle text-primary" id="mpModalCategory">Moto / Vehicle Insurance</span>
+                    <span class="badge bg-dark text-white ms-1" id="mpModalPackage">Official Host</span>
+                </div>
+                <h6 class="fw-bold mb-1" id="mpModalPlanTitle">InsureHub Total Auto Shield</h6>
+                <p class="small text-muted mb-2" id="mpModalProvider">InsureHub Direct Protection</p>
+                <p class="small mb-3" id="mpModalDesc"></p>
+                <div class="p-3 rounded-3 bg-light border d-flex justify-content-between align-items-center">
+                    <span class="small fw-semibold text-muted">Base Annual Premium</span>
+                    <span class="fw-bold text-success" id="mpModalPremium">280.00$/yr</span>
+                </div>
+            </div>
+            <div class="modal-footer border-top">
+                <button type="button" class="btn btn-sm btn-light border" data-bs-dismiss="modal">Close</button>
+                <a class="btn btn-sm btn-primary" asp-area="" asp-controller="Quotations" asp-action="Index">Proceed to Quotations</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Views/Admin/js/marketPlace.js"></script>
+}

@@ -1,0 +1,161 @@
+@{
+    ViewData["Title"] = "Platform Claims Master Record";
+    ViewData["PageTitle"] = "Platform Claims Master Record";
+    ViewData["ActiveMenu"] = "Claims";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Views/Admin/css/insuranceClaim.css" />
+}
+
+<div class="claim-container">
+    <!-- Page Header -->
+    <section class="claim-header">
+        <h2 class="claim-title">Incident Claims Master Record</h2>
+        <p class="claim-subtitle">
+            Adjudicate reported loss incidents, verify documentation, and supervise payout authorizations.
+        </p>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="claim-kpi-grid" aria-label="Claims Summary">
+        <article class="claim-kpi-card">
+            <div class="claim-kpi-icon claim-icon-green" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="m9 12 2 2 4-4" />
+                </svg>
+            </div>
+            <div class="claim-kpi-content">
+                <div class="claim-kpi-label">SETTLED / APPROVED</div>
+                <div class="claim-kpi-value" id="claimApprovedCount">2</div>
+                <div class="claim-kpi-meta claim-meta-green">Authorized payouts</div>
+            </div>
+        </article>
+
+        <article class="claim-kpi-card">
+            <div class="claim-kpi-icon claim-icon-amber" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 22h14" />
+                    <path d="M5 2h14" />
+                    <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" />
+                    <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" />
+                </svg>
+            </div>
+            <div class="claim-kpi-content">
+                <div class="claim-kpi-label">PENDING ADJUDICATION</div>
+                <div class="claim-kpi-value" id="claimPendingCount">2</div>
+                <div class="claim-kpi-meta claim-meta-amber">Requiring review</div>
+            </div>
+        </article>
+
+        <article class="claim-kpi-card">
+            <div class="claim-kpi-icon claim-icon-red" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="6" width="20" height="12" rx="2" />
+                    <circle cx="12" cy="12" r="2.5" />
+                    <path d="M6 12h.01" />
+                    <path d="M18 12h.01" />
+                </svg>
+            </div>
+            <div class="claim-kpi-content">
+                <div class="claim-kpi-label">TOTAL CLAIMS DISBURSED</div>
+                <div class="claim-kpi-value" id="claimDisbursedCount">2</div>
+                <div class="claim-kpi-meta claim-meta-red">Paid to claims</div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Adjudication Ledger Card -->
+    <section class="claim-card" aria-label="Incident Claims Adjudication Ledger">
+        <div class="claim-card-header">
+            <div class="claim-card-title-group">
+                <span class="claim-title-badge" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                        <path d="M8 10h.01" />
+                        <path d="M12 10h.01" />
+                        <path d="M16 10h.01" />
+                    </svg>
+                </span>
+                <h3 class="claim-card-title">Incident Claims Adjudication Ledger</h3>
+            </div>
+            <span class="claim-records-badge" id="claimRecordsBadge">2 records</span>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="claim-toolbar">
+            <div class="claim-toolbar-left">
+                <span class="claim-selection-pill" id="claimSelectionPill">No claims selected</span>
+                <span class="claim-selection-hint" id="claimSelectionHint">Select a claim row to execute actions</span>
+            </div>
+
+            <div class="claim-toolbar-actions">
+                <button type="button" class="claim-action-btn claim-btn-approve" id="btnApproveClaims" disabled>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>Approve Claims</span>
+                </button>
+
+                <button type="button" class="claim-action-btn claim-btn-reject" id="btnRejectClaim" disabled>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                    </svg>
+                    <span>Reject</span>
+                </button>
+
+                <button type="button" class="claim-action-btn claim-btn-paid" id="btnMarkPaid" disabled>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="6" y="4" width="4" height="16" rx="1" />
+                        <rect x="14" y="4" width="4" height="16" rx="1" />
+                    </svg>
+                    <span>Mark Paid</span>
+                </button>
+
+                <button type="button" class="claim-action-btn claim-btn-review" id="btnMarkReview" disabled>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="19" x2="5" y1="5" y2="19" />
+                        <circle cx="6.5" cy="6.5" r="2.5" />
+                        <circle cx="17.5" cy="17.5" r="2.5" />
+                    </svg>
+                    <span>Mark in Review</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Claims Table -->
+        <div class="claim-table-wrap">
+            <table class="claim-table" id="claimsDirectoryTable">
+                <thead>
+                    <tr>
+                        <th class="claim-col-select" aria-label="Select">
+                            <span class="claim-th-check" aria-hidden="true">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                            </span>
+                        </th>
+                        <th>CLAIM ID</th>
+                        <th>INSURANCE &amp; CLAIMANT</th>
+                        <th>INCIDENT DETAILS</th>
+                        <th>REQUESTED AMOUNT</th>
+                        <th>DATE FILED</th>
+                        <th class="text-end">STATUS</th>
+                    </tr>
+                </thead>
+                <tbody id="claimTableBody">
+                    <tr class="claim-table-empty-row" id="claimEmptyRow">
+                        <td colspan="7"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/Views/Admin/js/insuranceClaim.js"></script>
+}

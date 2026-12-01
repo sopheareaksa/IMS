@@ -1,0 +1,325 @@
+/* ==================== Marketplace (Explore Insurance Plans) Styles ==================== */
+
+.mp-container {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Header */
+.mp-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.mp-verify-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 14px;
+    border-radius: 9999px;
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.mp-title {
+    margin: 0 0 4px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.025em;
+}
+
+.mp-subtitle {
+    margin: 0;
+    font-size: 12.75px;
+    color: #64748b;
+}
+
+/* Search & Filter Bar */
+.mp-filter-card {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.mp-search-wrap {
+    position: relative;
+    flex: 1.4 1 220px;
+}
+
+.mp-search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    display: inline-flex;
+    align-items: center;
+    pointer-events: none;
+}
+
+.mp-search-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 14px 0 40px;
+    border-radius: 11px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    font-size: 12.5px;
+    color: #0f172a;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mp-search-input::placeholder {
+    color: #94a3b8;
+}
+
+.mp-search-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.mp-select {
+    flex: 1 1 170px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 11px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    color: #0f172a;
+    outline: none;
+    cursor: pointer;
+}
+
+.mp-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.mp-filter-btn {
+    width: 44px;
+    height: 38px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb 0%, #1d57e4 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.mp-filter-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.32);
+}
+
+/* Cards Grid */
+.mp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.mp-card {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.mp-card:hover {
+    border-color: #93c5fd;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    transform: translateY(-2px);
+}
+
+.mp-card-badges {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.mp-cat-pill {
+    padding: 4px 11px;
+    border-radius: 9999px;
+    background-color: #e0effe;
+    color: #1d63eb;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.mp-host-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    background-color: #0f172a;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.mp-card-title {
+    margin: 0 0 5px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.mp-card-provider {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+.mp-card-divider {
+    margin: 14px 0;
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+.mp-card-desc {
+    margin: 0 0 16px;
+    font-size: 11.25px;
+    line-height: 1.5;
+    color: #64748b;
+    flex: 1 1 auto;
+}
+
+/* Premium Box */
+.mp-premium-box {
+    background-color: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.mp-premium-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+}
+
+.mp-premium-value {
+    font-size: 17px;
+    font-weight: 700;
+    color: #16a34a;
+    line-height: 1.15;
+}
+
+.mp-premium-shield {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background-color: #dcfce7;
+    color: #16a34a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Card Actions */
+.mp-card-actions {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.mp-btn {
+    height: 36px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.mp-btn-primary {
+    border: none;
+    background: linear-gradient(135deg, #2563eb 0%, #1d57e4 100%);
+    color: #ffffff;
+}
+
+.mp-btn-primary:hover {
+    filter: brightness(1.05);
+}
+
+.mp-btn-outline {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+}
+
+.mp-btn-outline:hover {
+    background-color: #f8fafc;
+    border-color: #94a3b8;
+}
+
+.mp-empty {
+    background-color: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 36px 20px;
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.mp-modal-content {
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+}
+
+.is-hidden {
+    display: none;
+}
+
+@media (max-width: 1199.98px) {
+    .mp-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 639.98px) {
+    .mp-grid {
+        grid-template-columns: 1fr;
+    }
+}

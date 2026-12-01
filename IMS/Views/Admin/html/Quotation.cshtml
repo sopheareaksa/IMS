@@ -1,0 +1,146 @@
+@{
+    ViewData["Title"] = "Platform Quotations Master Record";
+    ViewData["PageTitle"] = "Platform Quotations Master Record";
+    ViewData["ActiveMenu"] = "Quotations";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Views/Admin/css/quotation.css" />
+}
+
+<div class="quote-container">
+    <!-- Page Header -->
+    <section class="quote-header">
+        <div>
+            <h2 class="quote-title">Quotations Master Record</h2>
+            <p class="quote-subtitle">
+                Review, calibrate, and approve quote applications across platform products and partner carrier listings.
+            </p>
+        </div>
+
+        <!-- Status Segmented Control -->
+        <div class="quote-seg-group" id="quoteStatusFilter" role="tablist" aria-label="Quotation Status Filter">
+            <button type="button" class="quote-seg-btn active" data-status="all" role="tab" aria-selected="true">ALL</button>
+            <button type="button" class="quote-seg-btn" data-status="Pending" role="tab" aria-selected="false">PENDING (<span id="quotePendingCount">0</span>)</button>
+            <button type="button" class="quote-seg-btn" data-status="Accepted" role="tab" aria-selected="false">ACCEPTED (<span id="quoteAcceptedCount">0</span>)</button>
+            <button type="button" class="quote-seg-btn" data-status="Rejected" role="tab" aria-selected="false">REJECTED</button>
+        </div>
+    </section>
+
+    <!-- Carrier Scope Card -->
+    <section class="quote-scope-card" aria-label="Carrier Scope">
+        <div class="quote-scope-label">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+            </svg>
+            <span>Carrier Scope:</span>
+        </div>
+
+        <div class="quote-seg-group" id="quoteScopeFilter" role="tablist" aria-label="Carrier Scope Filter">
+            <button type="button" class="quote-seg-btn active" data-scope="all" role="tab" aria-selected="true">ALL PLANS</button>
+            <button type="button" class="quote-seg-btn" data-scope="Host" role="tab" aria-selected="false">HOST PLATFORM ONLY</button>
+            <button type="button" class="quote-seg-btn" data-scope="Partner" role="tab" aria-selected="false">PARTNER CARRIER</button>
+        </div>
+    </section>
+
+    <!-- Underwriting Ledger Card -->
+    <section class="quote-card" aria-label="Underwriting Quotes Master Ledger">
+        <!-- Card Header -->
+        <div class="quote-card-header">
+            <div class="quote-card-title-group">
+                <span class="quote-title-badge" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                        <path d="M8 10h.01" />
+                        <path d="M12 10h.01" />
+                        <path d="M16 10h.01" />
+                    </svg>
+                </span>
+                <h3 class="quote-card-title">Underwriting Quotes Master Ledger</h3>
+            </div>
+            <span class="quote-records-badge" id="quoteRecordsBadge">0 records</span>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="quote-toolbar">
+            <div class="quote-toolbar-left">
+                <span class="quote-selection-pill" id="quoteSelectionPill">No quotation selected</span>
+                <span class="quote-selection-hint" id="quoteSelectionHint">Select a quotation from the table to perform underwriting</span>
+            </div>
+
+            <div class="quote-toolbar-actions">
+                <button type="button" class="quote-action-btn quote-btn-accept" id="btnAcceptQuote" disabled>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                    </svg>
+                    <span>Accept Quote</span>
+                </button>
+
+                <button type="button" class="quote-action-btn quote-btn-decline" id="btnDeclineQuote" disabled>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                    </svg>
+                    <span>Decline</span>
+                </button>
+
+                <button type="button" class="quote-action-btn quote-btn-issue" id="btnIssuePolicy" disabled>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="5" width="20" height="14" rx="2" />
+                        <line x1="2" x2="22" y1="10" y2="10" />
+                    </svg>
+                    <span>Issue Policy &amp; Pay</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quotations Table -->
+        <div class="quote-table-wrap">
+            <table class="quote-table" id="quotationsTable">
+                <thead>
+                    <tr>
+                        <th class="quote-col-select" aria-label="Select">
+                            <span class="quote-th-check" aria-hidden="true">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                            </span>
+                        </th>
+                        <th>QUOTE REF</th>
+                        <th>CUSTOMER APPLICANT</th>
+                        <th>PLAN &amp; CARRIER</th>
+                        <th>EST.PREMIUM</th>
+                        <th>REQUEST DATE</th>
+                        <th class="text-end">STATUS</th>
+                    </tr>
+                </thead>
+                <tbody id="quoteTableBody">
+                    <tr class="quote-empty-row" id="quoteEmptyRow">
+                        <td colspan="7">
+                            <div class="quote-empty-state">
+                                <span class="quote-empty-icon" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="m7.5 4.27 9 5.15" />
+                                        <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                                        <path d="m3.3 7 8.7 5 8.7-5" />
+                                        <path d="M12 22V12" />
+                                    </svg>
+                                </span>
+                                <h4 class="quote-empty-title">No Quotation Requests yet</h4>
+                                <p class="quote-empty-desc">
+                                    Publish your agency&rsquo;s insurance product to receive customer quote requests.
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/Views/Admin/js/quotation.js"></script>
+}

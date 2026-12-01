@@ -1,0 +1,246 @@
+@{
+    ViewData["Title"] = "Financial Reports - Admin Portal";
+    ViewData["PageTitle"] = "Financial Reports - Admin Portal";
+    ViewData["ActiveMenu"] = "Reports";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Views/Admin/css/financialReport.css" />
+}
+
+<div class="fin-container">
+    <!-- Page Header -->
+    <section class="fin-header">
+        <h2 class="fin-title">Financial &amp; Revenue Reports</h2>
+        <p class="fin-subtitle">
+            Consolidated financial ledger showing Admin Owner operations and all partner company performance.
+        </p>
+    </section>
+
+    <!-- Report View & Partner Carrier Filter Card -->
+    <section class="fin-filter-card" aria-label="Report Filters">
+        <div class="fin-filter-row">
+            <span class="fin-filter-label">Report View:</span>
+            <div class="fin-seg-group" id="reportViewTabs" role="tablist" aria-label="Report View">
+                <button type="button" class="fin-seg-btn" data-view="admin" role="tab" aria-selected="false">Admin Owner Report</button>
+                <button type="button" class="fin-seg-btn" data-view="partner" role="tab" aria-selected="false">Partner Companies Report</button>
+                <button type="button" class="fin-seg-btn active" data-view="full" role="tab" aria-selected="true">Full Platform Overview</button>
+            </div>
+        </div>
+
+        <div class="fin-filter-row">
+            <label class="fin-filter-label" for="partnerCarrierFilter">Partner Carrier:</label>
+            <select id="partnerCarrierFilter" class="fin-filter-select" aria-label="Partner Carrier">
+                <option value="all" selected>All Partner Companies</option>
+                <option value="Forte Insurance">Forte Insurance</option>
+            </select>
+        </div>
+    </section>
+
+    <!-- 6-Card Financial KPI Grid -->
+    <section class="fin-kpi-grid" aria-label="Financial KPIs">
+        <article class="fin-kpi-card">
+            <div class="fin-kpi-icon fin-icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="6" width="20" height="12" rx="2" />
+                    <circle cx="12" cy="12" r="2.5" />
+                    <path d="M6 12h.01" />
+                    <path d="M18 12h.01" />
+                </svg>
+            </div>
+            <div class="fin-kpi-content">
+                <div class="fin-kpi-label">TOTAL PREMIUM COLLECTION</div>
+                <div class="fin-kpi-value">2</div>
+                <div class="fin-kpi-meta fin-meta-green">Completed verified receipts</div>
+            </div>
+        </article>
+
+        <article class="fin-kpi-card">
+            <div class="fin-kpi-icon fin-icon-red" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <line x1="12" x2="12" y1="8" y2="12" />
+                    <line x1="12" x2="12.01" y1="16" y2="16" />
+                </svg>
+            </div>
+            <div class="fin-kpi-content">
+                <div class="fin-kpi-label">CLAIMS PAID</div>
+                <div class="fin-kpi-value">2</div>
+                <div class="fin-kpi-meta fin-meta-red">Claim Loss Ratio: 0% of premiums</div>
+            </div>
+        </article>
+
+        <article class="fin-kpi-card">
+            <div class="fin-kpi-icon fin-icon-green" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+                    <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                </svg>
+            </div>
+            <div class="fin-kpi-content">
+                <div class="fin-kpi-label">NET PLATFORM</div>
+                <div class="fin-kpi-value">2</div>
+                <div class="fin-kpi-meta fin-meta-green">Gross revenue minus approved claims</div>
+            </div>
+        </article>
+
+        <article class="fin-kpi-card">
+            <div class="fin-kpi-icon fin-icon-slate" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="8" x2="16" y1="13" y2="13" />
+                    <line x1="8" x2="16" y1="17" y2="17" />
+                </svg>
+            </div>
+            <div class="fin-kpi-content">
+                <div class="fin-kpi-label">INSURANCE UNDERWRITTEN</div>
+                <div class="fin-kpi-value">2</div>
+                <div class="fin-kpi-meta fin-meta-slate">Across 0 invoices processed</div>
+            </div>
+        </article>
+
+        <article class="fin-kpi-card">
+            <div class="fin-kpi-icon fin-icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+            </div>
+            <div class="fin-kpi-content">
+                <div class="fin-kpi-label">AMOUNT OF STAFF</div>
+                <div class="fin-kpi-value">2</div>
+                <div class="fin-kpi-meta fin-meta-blue">Active host &amp; partner workforce</div>
+            </div>
+        </article>
+
+        <article class="fin-kpi-card">
+            <div class="fin-kpi-icon fin-icon-amber" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <polyline points="16 11 18 13 22 9" />
+                </svg>
+            </div>
+            <div class="fin-kpi-content">
+                <div class="fin-kpi-label">CUSTOMER BUYERS</div>
+                <div class="fin-kpi-value">2</div>
+                <div class="fin-kpi-meta fin-meta-amber">Distinct customers that bought insurance plans</div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Admin Owner Report Banner -->
+    <section class="fin-owner-card" id="adminOwnerSection" aria-label="Admin Owner Report">
+        <div class="fin-owner-top">
+            <span class="fin-owner-badge" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                </svg>
+            </span>
+            <div>
+                <h3 class="fin-owner-title">Admin Owner Report</h3>
+                <p class="fin-owner-desc">
+                    Direct platform operations, dedicated staff representatives, underwritten policies, and customer accounts.
+                </p>
+            </div>
+        </div>
+
+        <div class="fin-owner-bottom">
+            <div class="fin-owner-metrics">
+                <div class="fin-owner-stat">
+                    <span class="fin-stat-label">ADMIN STAFF</span>
+                    <span class="fin-stat-value fin-val-blue">2 Staff</span>
+                </div>
+                <div class="fin-owner-stat">
+                    <span class="fin-stat-label">CUSTOMER BUYERS</span>
+                    <span class="fin-stat-value fin-val-amber">0 Customers</span>
+                </div>
+                <div class="fin-owner-stat">
+                    <span class="fin-stat-label">DIRECT REVENUE</span>
+                    <span class="fin-stat-value fin-val-blue">$0.00</span>
+                </div>
+            </div>
+
+            <button type="button" class="fin-owner-btn" id="btnViewAdminOwnerReport">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                </svg>
+                <span>View Admin Owner Report</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Partner Company Performance & Workforce Report -->
+    <section class="fin-table-card" id="partnerPerformanceSection" aria-label="Partner Company Performance and Workforce Report">
+        <div class="fin-table-header">
+            <div class="fin-table-title-wrap">
+                <span class="fin-title-badge" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                        <path d="M8 10h.01" />
+                        <path d="M12 10h.01" />
+                        <path d="M16 10h.01" />
+                    </svg>
+                </span>
+                <div>
+                    <h3 class="fin-table-title">Partner Company Performance &amp; Workforce Report</h3>
+                    <p class="fin-table-subtitle">
+                        Amount of staff representatives and amount of customers purchasing policies per partner company.
+                    </p>
+                </div>
+            </div>
+
+            <div class="fin-search-wrap">
+                <span class="fin-search-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                </span>
+                <input type="search" id="partnerSearchInput" class="fin-search-input" placeholder="Search partner company" aria-label="Search partner company" />
+            </div>
+        </div>
+
+        <div class="fin-table-wrap">
+            <table class="fin-table" id="partnerPerformanceTable">
+                <thead>
+                    <tr>
+                        <th>PARTNER COMPANY</th>
+                        <th>AMOUNT OF STAFF</th>
+                        <th>CUSTOMER BUYERS</th>
+                        <th>INSURANCES SOLD</th>
+                        <th>PREMIUMS</th>
+                        <th>CLAIMS PAID</th>
+                        <th class="text-end">NET BALANCE</th>
+                    </tr>
+                </thead>
+                <tbody id="partnerTableBody">
+                    <tr class="fin-data-row" data-company="Forte Insurance">
+                        <td>
+                            <div class="fin-company-name">Forte Insurance</div>
+                            <div class="fin-company-meta">forte&#64;gmail.com &nbsp; 09987543</div>
+                        </td>
+                        <td class="fw-semibold text-dark">0 Staff</td>
+                        <td class="fw-semibold text-dark">0 Customer</td>
+                        <td class="fw-semibold text-dark">0</td>
+                        <td class="fw-semibold fin-val-blue">$0.00</td>
+                        <td class="fw-semibold fin-val-red">$0.00</td>
+                        <td class="text-end fw-semibold fin-val-green">$0.00</td>
+                    </tr>
+                    <tr class="fin-empty-row is-hidden" id="partnerEmptyRow">
+                        <td colspan="7">No matching partner companies found.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/Views/Admin/js/financialReport.js"></script>
+}

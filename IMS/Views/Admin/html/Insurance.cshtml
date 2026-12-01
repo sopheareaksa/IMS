@@ -1,0 +1,112 @@
+@{
+    ViewData["Title"] = "Platform Policies Master Record";
+    ViewData["PageTitle"] = "Platform Policies Master Record";
+    ViewData["ActiveMenu"] = "Insurance";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Views/Admin/css/insurance.css" />
+}
+
+<div class="ins-container">
+    <!-- Page Header -->
+    <section class="ins-header">
+        <h2 class="ins-title">Insurance Policies Master Record</h2>
+        <p class="ins-subtitle">
+            Comprehensive portfolio of binding legal coverages issued across all underwriters.
+        </p>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="ins-kpi-grid" aria-label="Policies Summary">
+        <article class="ins-kpi-card">
+            <div class="ins-kpi-icon ins-icon-green" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                </svg>
+            </div>
+            <div class="ins-kpi-content">
+                <div class="ins-kpi-label">ACTIVE POLICIES</div>
+                <div class="ins-kpi-value" id="insActiveCount">2</div>
+                <div class="ins-kpi-meta ins-meta-green">Legally binding</div>
+            </div>
+        </article>
+
+        <article class="ins-kpi-card">
+            <div class="ins-kpi-icon ins-icon-amber" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="8" x2="16" y1="13" y2="13" />
+                    <line x1="8" x2="16" y1="17" y2="17" />
+                </svg>
+            </div>
+            <div class="ins-kpi-content">
+                <div class="ins-kpi-label">TOTAL INSURANCES</div>
+                <div class="ins-kpi-value" id="insTotalCount">2</div>
+                <div class="ins-kpi-meta ins-meta-amber">Cumulative issued</div>
+            </div>
+        </article>
+
+        <article class="ins-kpi-card">
+            <div class="ins-kpi-icon ins-icon-red" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="6" width="20" height="12" rx="2" />
+                    <circle cx="12" cy="12" r="2.5" />
+                    <path d="M6 12h.01" />
+                    <path d="M18 12h.01" />
+                </svg>
+            </div>
+            <div class="ins-kpi-content">
+                <div class="ins-kpi-label">TOTAL UNDERWRITTEN PROTECTION</div>
+                <div class="ins-kpi-value" id="insProtectionCount">2</div>
+                <div class="ins-kpi-meta ins-meta-red">Aggregate liability</div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Issued Policy Agreements Card -->
+    <section class="ins-card" aria-label="Issued Policy Agreements">
+        <div class="ins-card-header">
+            <div class="ins-card-title-group">
+                <span class="ins-title-badge" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                        <path d="M8 10h.01" />
+                        <path d="M12 10h.01" />
+                        <path d="M16 10h.01" />
+                    </svg>
+                </span>
+                <h3 class="ins-card-title">Issued Policy Agreements</h3>
+            </div>
+            <span class="ins-records-badge" id="insRecordsBadge">2 records</span>
+        </div>
+
+        <div class="ins-table-wrap">
+            <table class="ins-table" id="policiesTable">
+                <thead>
+                    <tr>
+                        <th>POLICY NUMBER</th>
+                        <th>POLICYHOLDER</th>
+                        <th>PLAN &amp; UNDERWRITTEN</th>
+                        <th>ISSUE AGENT</th>
+                        <th>COVERAGE PERIOD</th>
+                        <th>COVERAGE LIMIT</th>
+                        <th>PREMIUM</th>
+                        <th class="text-end">STATUS</th>
+                    </tr>
+                </thead>
+                <tbody id="insTableBody">
+                    <tr class="ins-table-empty-row" id="insEmptyRow">
+                        <td colspan="8"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/Views/Admin/js/insurance.js"></script>
+}

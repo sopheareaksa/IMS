@@ -1,0 +1,198 @@
+@{
+    ViewData["Title"] = "Platform Staff Management";
+    ViewData["PageTitle"] = "Platform Staff Management";
+    ViewData["ActiveMenu"] = "Staff";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/Views/Admin/css/staff.css" />
+}
+
+<div class="staff-container">
+    <!-- Page Header -->
+    <section class="staff-header">
+        <div>
+            <h2 class="staff-title">Staff Members Directory</h2>
+            <p class="staff-subtitle">
+                Supervise active personnel across host platform and partner carrier agencies.
+            </p>
+        </div>
+        <button type="button" class="staff-add-btn" id="btnAddStaffModal" data-bs-toggle="modal" data-bs-target="#staffFormModal">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <line x1="19" x2="19" y1="8" y2="14" />
+                <line x1="22" x2="16" y1="11" y2="11" />
+            </svg>
+            <span>Add New Staff Member</span>
+        </button>
+    </section>
+
+    <!-- Filter Card -->
+    <section class="staff-filter-card" aria-label="Filter Staff">
+        <label class="staff-filter-label" for="staffAgencyFilter">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+            </svg>
+            <span>Filter by Carrier Agency:</span>
+        </label>
+        <select id="staffAgencyFilter" class="staff-filter-select" aria-label="Filter by Carrier Agency">
+            <option value="all" selected>All Companies &amp; Host (0 Staff)</option>
+            <option value="Host Platform">Host Platform</option>
+        </select>
+    </section>
+
+    <!-- Directory Card -->
+    <section class="staff-card" aria-label="Assigned Operating Staff">
+        <!-- Card Header -->
+        <div class="staff-card-header">
+            <div class="staff-card-title-group">
+                <span class="staff-title-badge" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                        <path d="M8 10h.01" />
+                        <path d="M12 10h.01" />
+                        <path d="M16 10h.01" />
+                    </svg>
+                </span>
+                <h3 class="staff-card-title">Assigned Operating Staff</h3>
+            </div>
+            <span class="staff-records-badge" id="staffRecordsBadge">0 records</span>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="staff-toolbar">
+            <div class="staff-toolbar-left">
+                <span class="staff-selection-pill" id="staffSelectionPill">No staff selected</span>
+                <span class="staff-selection-hint" id="staffSelectionHint">Select a staff member from the table to perform actions</span>
+            </div>
+
+            <div class="staff-toolbar-actions">
+                <button type="button" class="staff-action-btn staff-btn-edit" id="btnEditStaff" disabled>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                    </svg>
+                    <span>Edit Staff</span>
+                </button>
+
+                <button type="button" class="staff-action-btn staff-btn-alerts" id="btnToggleAlerts" disabled>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+                        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+                    </svg>
+                    <span>Toggle Alerts</span>
+                </button>
+
+                <button type="button" class="staff-action-btn staff-btn-remove" id="btnRemoveStaff" disabled>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="3 6 5 6 21 6" />
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                    </svg>
+                    <span>Remove</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Staff Table -->
+        <div class="staff-table-wrap">
+            <table class="staff-table" id="staffDirectoryTable">
+                <thead>
+                    <tr>
+                        <th class="staff-col-select" aria-label="Select">
+                            <span class="staff-th-check" aria-hidden="true">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                            </span>
+                        </th>
+                        <th>STAFF MEMBER</th>
+                        <th>ACCOUNT &amp; CREDENTIALS</th>
+                        <th>ASSIGNED COMPANY</th>
+                        <th>SUPERVISING AGENT</th>
+                        <th>QUOTATION &amp; CLAIMS ALERTS</th>
+                        <th class="text-end">STATUS</th>
+                    </tr>
+                </thead>
+                <tbody id="staffTableBody">
+                    <tr class="staff-empty-row" id="staffEmptyRow">
+                        <td colspan="7">
+                            <div class="staff-empty-state">
+                                <span class="staff-empty-icon" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="m7.5 4.27 9 5.15" />
+                                        <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                                        <path d="m3.3 7 8.7 5 8.7-5" />
+                                        <path d="M12 22V12" />
+                                    </svg>
+                                </span>
+                                <h4 class="staff-empty-title">No Staff Members yet</h4>
+                                <p class="staff-empty-desc">
+                                    Add a staff member or assign personnel to manage platform quotations and claims.
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<!-- Add / Edit Staff Modal -->
+<div class="modal fade" id="staffFormModal" tabindex="-1" aria-labelledby="staffFormModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content staff-modal-content">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title fs-6 fw-bold" id="staffFormModalLabel">Add New Staff Member</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="staffMemberForm">
+                <div class="modal-body">
+                    <input type="hidden" id="staffEditMode" value="add" />
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold" for="staffFullName">Full Name</label>
+                            <input type="text" id="staffFullName" class="form-control form-control-sm" placeholder="Jane Doe" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold" for="staffEmail">Account Email / Username</label>
+                            <input type="text" id="staffEmail" class="form-control form-control-sm" placeholder="jane.doe@insurehub.com" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold" for="staffCompany">Assigned Company</label>
+                            <input type="text" id="staffCompany" class="form-control form-control-sm" placeholder="Host Platform" value="Host Platform" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold" for="staffAgent">Supervising Agent</label>
+                            <input type="text" id="staffAgent" class="form-control form-control-sm" placeholder="System Administrator" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold" for="staffAlerts">Quotation &amp; Claims Alerts</label>
+                            <select id="staffAlerts" class="form-select form-select-sm">
+                                <option value="Enabled">Enabled</option>
+                                <option value="Paused">Paused</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold" for="staffStatus">Status</label>
+                            <select id="staffStatus" class="form-select form-select-sm">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-sm btn-light border" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-sm btn-primary" id="staffModalSubmitBtn">Save Staff Member</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/Views/Admin/js/staff.js"></script>
+}
