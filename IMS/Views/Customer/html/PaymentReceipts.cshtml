@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Payment Receipts";
+    ViewData["PageTitle"] = "My Payment Receipts";
+    ViewData["ActiveMenu"] = "Receipts";
+    ViewData["Portal"] = "Customer";
+    ViewData["PortalUserName"] = User?.Identity?.IsAuthenticated == true && !string.IsNullOrWhiteSpace(User.Identity.Name) ? User.Identity.Name : "Kimleng90";
+}
+@section Styles { <link rel="stylesheet" href="~/Views/Customer/css/account.css" /> }
+
+<div class="customer-account-page">
+    <div class="customer-account-page-title"><div><h2>My Payment Receipts</h2><p>Official verified records of premiums paid via Banking KHQR or Direct Card/Bank transfer.</p></div><div class="customer-title-actions"><a asp-controller="Customer" asp-action="Dashboard"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg>Dashboard</a><a asp-controller="Customer" asp-action="MyQuotations" class="primary"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14Z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>My Policies</a></div></div>
+    <section class="customer-data-panel">
+        <header class="customer-data-panel-header"><svg viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 7h8M8 11h8M8 15h5"/></svg><h3>Transaction Payment Receipts</h3></header>
+        <div class="customer-data-table-wrap"><table class="customer-data-table"><thead><tr><th>RECEIPT REFERENCE</th><th>POLICY &amp; PLAN</th><th>PAYMENT METHOD</th><th>DATE &amp; TIME</th><th>AMOUNT PAID</th><th>STATUS</th></tr></thead><tbody><tr class="customer-data-empty"><td colspan="6"><div class="customer-empty-inline"><svg viewBox="0 0 24 24"><path d="m3 7 9 5 9-5M12 22V12M4 7.5 12 3l8 4.5v9L12 21l-8-4.5Z"/><path d="m8 5.2 8.5 4.7"/></svg><strong>No Receipts Found</strong><p>You have not completed any insurance payments yet.</p><a asp-controller="Customer" asp-action="MyQuotations"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14Z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg> View Quotations</a></div></td></tr></tbody></table></div>
+    </section>
+</div>

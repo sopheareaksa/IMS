@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Account Profile";
+    ViewData["PageTitle"] = "Account Profile";
+    ViewData["ActiveMenu"] = "Profile";
+    ViewData["Portal"] = "Customer";
+    ViewData["PortalUserName"] = User?.Identity?.IsAuthenticated == true && !string.IsNullOrWhiteSpace(User.Identity.Name) ? User.Identity.Name : "Kimleng90";
+}
+@section Styles { <link rel="stylesheet" href="~/Views/Customer/css/account.css" /> }
+
+<div class="customer-account-page">
+    <div class="customer-account-page-title">
+        <div><h2>Account Profile &amp; Settings</h2><p>Manage legal identification, account security credentials, and view policy activity.</p></div>
+        <div class="customer-title-actions"><a href="#"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14Z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>Dashboard</a><a href="#" class="primary"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2H12v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.1 14H6v-3h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L7.2 8l1.8-1.8.1.1A1.7 1.7 0 0 0 11 6.6a1.7 1.7 0 0 0 1-1.5V5h3v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.1v3h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>My Profile</a></div>
+    </div>
+
+    <div class="customer-profile-grid">
+        <div>
+            <section class="customer-profile-card">
+                <div class="customer-profile-summary"><span class="customer-profile-avatar">J</span><strong>kimleng90</strong><span>Customer Account</span></div>
+                <div class="customer-profile-details"><div class="customer-profile-detail"><span>Customer ID</span><strong>#0</strong></div><div class="customer-profile-detail"><span>Email</span><strong>-</strong></div><div class="customer-profile-detail"><span>Phone</span><strong>-</strong></div><div class="customer-profile-detail"><span>Member Since</span><strong>-</strong></div></div>
+                <div class="customer-profile-verified">Verified Policyholder</div>
+            </section>
+            <section class="customer-activity-card"><h3>ACCOUNT ACTIVITY</h3><div class="customer-activity-grid"><div class="customer-activity-stat"><span>Active Policies</span><strong>0</strong></div><div class="customer-activity-stat"><span>Inquiries</span><strong>0</strong></div><div class="customer-activity-stat"><span>Claims</span><strong>0</strong></div><div class="customer-activity-stat"><span>Total Paid</span><strong>$0</strong></div></div><div class="customer-profile-links"><a asp-controller="Receipts" asp-action="Index">View Payment Receipts</a><a asp-controller="Claims" asp-action="Index">File an Incident Claim</a></div></section>
+        </div>
+
+        <section class="customer-personal-card">
+            <h3>Personal &amp; Contract Details</h3><p>Enter accurate information to improve quote and policy documents.</p>
+            <form class="customer-personal-grid">
+                <div class="customer-form-field"><label for="fullName">Full Legal Name</label><input id="fullName" value="Kimleng90" /></div>
+                <div class="customer-form-field"><label for="phoneNumber">Phone Number</label><input id="phoneNumber" placeholder="855 12345" /></div>
+                <div class="customer-form-field"><label for="passport">National ID / Passport Number</label><input id="passport" placeholder="ID/PASSPORT" /></div>
+                <div class="customer-form-field"><label for="birthDate">Date of Birth</label><input id="birthDate" type="date" /></div>
+                <div class="customer-form-field" style="grid-column:1/-1"><label for="residentialAddress">Residential Address</label><input id="residentialAddress" placeholder="Cambodia, Phnom Penh, Bey Mau" /></div>
+            </form>
+            <button type="button" class="customer-save-personal">Save Personal Details</button>
+        </section>
+    </div>
+</div>

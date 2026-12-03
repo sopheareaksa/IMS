@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "File a Claim";
+    ViewData["PageTitle"] = "My Insurance Policies";
+    ViewData["ActiveMenu"] = "Claims";
+    ViewData["Portal"] = "Customer";
+    ViewData["PortalUserName"] = User?.Identity?.IsAuthenticated == true && !string.IsNullOrWhiteSpace(User.Identity.Name) ? User.Identity.Name : "Kimleng90";
+}
+@section Styles { <link rel="stylesheet" href="~/Views/Customer/css/account.css" /> }
+
+<div class="customer-account-page">
+    <div class="customer-claim-wrap">
+        <article class="customer-claim-card">
+            <header class="customer-claim-banner">
+                <span class="customer-claim-badge">Emergency &amp; Incident Desk</span>
+                <h2>File an Incident Claim</h2>
+                <p>Notify insurer using incident details, documentation, and evaluation.</p>
+            </header>
+            <form class="customer-claim-form">
+                <div class="customer-form-field">
+                    <label for="coveredPolicy">Select Covered Policy</label>
+                    <select id="coveredPolicy" required><option value="">-- Select a policy --</option></select>
+                </div>
+                <div class="customer-form-grid">
+                    <div class="customer-form-field"><label for="incidentDate">Date of Incident</label><input id="incidentDate" type="date" required placeholder="mm/dd/yyyy" /></div>
+                    <div class="customer-form-field"><label for="incidentCategory">Incident Category</label><select id="incidentCategory" required><option value="">-- Select --</option><option>Accident</option><option>Theft</option><option>Damage</option><option>Health</option></select></div>
+                </div>
+                <div class="customer-form-field"><label for="incidentLocation">Incident Location</label><input id="incidentLocation" type="text" required placeholder="(Lambienh), Phnom Penh, Bey Mau" /></div>
+                <div class="customer-form-field"><label for="claimAmount">Claim Amount Requested ($)</label><input id="claimAmount" type="number" min="0" step="0.01" required placeholder="$500" /></div>
+                <div class="customer-claim-actions"><a asp-controller="Customer" asp-action="Insurance">Back to Policy</a><button type="submit">Submit Incident Claims</button></div>
+            </form>
+        </article>
+    </div>
+</div>

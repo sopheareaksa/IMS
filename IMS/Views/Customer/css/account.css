@@ -1,0 +1,70 @@
+.customer-account-page { color: #0f172a; }
+.customer-account-page-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.customer-account-page-title h2 { margin: 0 0 4px; font-size: 22px; letter-spacing: -.02em; }
+.customer-account-page-title p { margin: 0; color: #64748b; font-size: 11px; }
+.customer-title-actions { display: flex; gap: 6px; }
+.customer-title-actions a { display: inline-flex; align-items: center; gap: 5px; padding: 7px 9px; border: 1px solid #dbe2eb; border-radius: 7px; background: #fff; color: #334155; font-size: 9px; font-weight: 600; text-decoration: none; }
+.customer-title-actions a.primary { border-color: #2563eb; background: #2563eb; color: #fff; }
+.customer-title-actions svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+
+.customer-claim-wrap { max-width: 430px; margin: 10px auto; }
+.customer-claim-card { overflow: hidden; border: 1px solid #fda4af; border-radius: 10px; background: #fff; }
+.customer-claim-banner { padding: 14px 16px; background: #ec4863; color: #fff; }
+.customer-claim-banner .customer-claim-badge { display: inline-flex; padding: 4px 8px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(255,255,255,.12); font-size: 8px; font-weight: 700; }
+.customer-claim-banner h2 { margin: 8px 0 2px; font-size: 17px; }
+.customer-claim-banner p { margin: 0; color: #ffe4e6; font-size: 8px; }
+.customer-claim-form { display: flex; flex-direction: column; gap: 11px; padding: 12px 14px 14px; }
+.customer-form-field { display: flex; flex-direction: column; gap: 5px; }
+.customer-form-field label { color: #334155; font-size: 8px; font-weight: 700; }
+.customer-form-field input, .customer-form-field select { width: 100%; height: 34px; padding: 0 9px; border: 1px solid #dbe2eb; border-radius: 7px; background: #fff; color: #334155; font: inherit; font-size: 9px; }
+.customer-form-field input::placeholder { color: #94a3b8; }
+.customer-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.customer-claim-actions { display: flex; justify-content: space-between; margin-top: 3px; }
+.customer-claim-actions button, .customer-claim-actions a { height: 29px; padding: 0 10px; border: 1px solid #fda4af; border-radius: 6px; background: #fff; color: #475569; font: inherit; font-size: 8px; font-weight: 700; text-decoration: none; }
+.customer-claim-actions button { border-color: #fb7185; background: #fff1f2; color: #e11d48; }
+
+.customer-profile-grid { display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 20px; }
+.customer-profile-card, .customer-personal-card, .customer-activity-card { border: 1px solid #cbd5e1; border-radius: 9px; background: #fff; }
+.customer-profile-card { overflow: hidden; align-self: start; }
+.customer-profile-summary { display: flex; flex-direction: column; align-items: center; padding: 14px 12px 12px; text-align: center; }
+.customer-profile-avatar { width: 56px; height: 56px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 8px; border-radius: 50%; background: #2563eb; color: #fff; font-size: 28px; font-weight: 700; }
+.customer-profile-summary strong { font-size: 12px; }
+.customer-profile-summary span { margin-top: 2px; color: #64748b; font-size: 8px; }
+.customer-profile-details { padding: 10px 14px; }
+.customer-profile-detail { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; color: #475569; font-size: 8px; }
+.customer-profile-detail strong { color: #334155; font-weight: 600; }
+.customer-profile-verified { margin: 0 12px 12px; height: 30px; display: flex; align-items: center; justify-content: center; border: 1px solid #dbe2eb; border-radius: 6px; color: #059669; font-size: 8px; font-weight: 700; }
+.customer-profile-right { display: flex; flex-direction: column; gap: 12px; }
+.customer-personal-card { padding: 12px 14px; }
+.customer-personal-card h3, .customer-activity-card h3 { margin: 0 0 2px; color: #334155; font-size: 9px; }
+.customer-personal-card > p { margin: 0 0 10px; color: #64748b; font-size: 7px; }
+.customer-personal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; }
+.customer-personal-card .customer-save-personal { display: block; margin: 10px 0 0 auto; height: 27px; padding: 0 10px; border: 0; border-radius: 6px; background: #60a5fa; color: #fff; font: inherit; font-size: 8px; font-weight: 700; }
+.customer-activity-card { max-width: 245px; padding: 10px 12px; }
+.customer-activity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 7px; }
+.customer-activity-stat { min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #eef2f7; border-radius: 7px; }
+.customer-activity-stat span { color: #64748b; font-size: 8px; }
+.customer-activity-stat strong { margin-top: 3px; font-size: 18px; }
+.customer-activity-stat:nth-child(1) strong { color: #2563eb; }.customer-activity-stat:nth-child(2) strong { color: #f59e0b; }.customer-activity-stat:nth-child(3) strong { color: #ef4444; }.customer-activity-stat:nth-child(4) strong { color: #475569; }
+.customer-profile-links { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 8px; }
+.customer-profile-links a { padding: 7px 8px; border: 1px solid #dbe2eb; border-radius: 6px; color: #475569; font-size: 8px; text-decoration: none; }
+
+.customer-data-panel { overflow: hidden; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; }
+.customer-data-panel-header { height: 42px; display: flex; align-items: center; gap: 7px; padding: 0 13px; border-bottom: 1px solid #e2e8f0; }
+.customer-data-panel-header svg { width: 15px; height: 15px; fill: none; stroke: #2563eb; stroke-width: 1.8; }
+.customer-data-panel-header h3 { margin: 0; color: #334155; font-size: 11px; }
+.customer-data-table-wrap { overflow-x: auto; }
+.customer-data-table { width: 100%; border-collapse: collapse; }
+.customer-data-table th { height: 38px; padding: 0 10px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; color: #64748b; font-size: 8px; text-align: left; white-space: nowrap; }
+.customer-data-empty td { height: 210px; text-align: center; }
+.customer-empty-inline { display: inline-flex; flex-direction: column; align-items: center; color: #334155; }
+.customer-empty-inline svg { width: 30px; height: 30px; margin-bottom: 6px; fill: none; stroke: #94a3b8; stroke-width: 1.3; }
+.customer-empty-inline strong { font-size: 9px; }.customer-empty-inline p { margin: 3px 0 8px; color: #64748b; font-size: 8px; }
+.customer-empty-inline a { padding: 6px 9px; border-radius: 5px; background: #2563eb; color: #fff; font-size: 8px; font-weight: 700; text-decoration: none; }
+
+.customer-notification-page { min-height: 520px; }
+.customer-notification-empty { min-height: 310px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.customer-notification-empty svg { width: 34px; height: 34px; margin-bottom: 8px; fill: none; stroke: #94a3b8; stroke-width: 1.35; }
+.customer-notification-empty strong { font-size: 11px; }.customer-notification-empty p { max-width: 360px; margin: 4px 0 0; color: #64748b; font-size: 9px; }
+
+@media (max-width: 767.98px) { .customer-account-page-title { flex-direction: column; } .customer-claim-wrap { margin: 0; } .customer-form-grid, .customer-personal-grid { grid-template-columns: 1fr; } .customer-profile-grid { grid-template-columns: 1fr; } .customer-activity-card { max-width: none; } .customer-data-table { min-width: 760px; } }

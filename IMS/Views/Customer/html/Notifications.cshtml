@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Notification";
+    ViewData["PageTitle"] = "Notification Center";
+    ViewData["ActiveMenu"] = "Notifications";
+    ViewData["Portal"] = "Customer";
+    ViewData["PortalUserName"] = User?.Identity?.IsAuthenticated == true && !string.IsNullOrWhiteSpace(User.Identity.Name) ? User.Identity.Name : "Kimleng90";
+}
+@section Styles { <link rel="stylesheet" href="~/Views/Customer/css/account.css" /> }
+
+<div class="customer-account-page customer-notification-page">
+    <div class="customer-account-page-title"><div><h2>Notification Center</h2><p>Real-time alerts, quotation notices, policy issuances, and incident claim updates.</p></div><div class="customer-title-actions"><a href="#"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14Z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>Read Time Alerts</a></div></div>
+    <div class="customer-notification-empty"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9Z"/><path d="M10 20h4"/></svg><strong>No Notifications</strong><p>You're all caught up! Updates regarding your insurance quotes, policies, and claims will appear here.</p></div>
+</div>
