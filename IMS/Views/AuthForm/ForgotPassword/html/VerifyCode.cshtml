@@ -1,0 +1,69 @@
+@{
+    Layout = null;
+    var email = ViewData["ResetEmail"]?.ToString() ?? "your email";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify Code - InsureHub</title>
+    <link rel="stylesheet" href="~/Views/AuthForm/ForgotPassword/css/forgot-password.css" />
+</head>
+<body class="reset-body">
+    <main class="reset-page">
+        <section class="reset-card" aria-label="Verify reset code">
+            @await Html.PartialAsync("~/Views/AuthForm/ForgotPassword/html/_ResetHero.cshtml")
+
+            <div class="reset-form-panel">
+                <div class="reset-brand">
+                    <span class="reset-brand-icon" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <path d="m9 12 2 2 4-4" />
+                        </svg>
+                    </span>
+                    <span class="reset-brand-name">Insure<span class="reset-brand-accent">Hub</span></span>
+                </div>
+
+                <div class="reset-heading">
+                    <h1>Verify Code</h1>
+                    <p>Enter the 6-digit security code sent to our email to verify your identity.</p>
+                </div>
+
+                <div class="reset-email-value">@email</div>
+                <div class="reset-alert reset-alert-success" role="status">
+                    <span aria-hidden="true">✓</span>
+                    <span><strong>A 6-digit OTP code has been sent to @email.</strong> Please check your inbox.</span>
+                </div>
+
+                @if (ViewData["VerifyError"] is string error && !string.IsNullOrWhiteSpace(error))
+                {
+                    <div class="reset-alert reset-alert-error" role="alert">@error</div>
+                }
+
+                <form id="verifyCodeForm" class="reset-form" asp-controller="AuthForm" asp-action="VerifyCode" method="post" novalidate>
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="email" value="@email" />
+                    <input type="hidden" id="verifyCodeValue" name="code" />
+                    <div class="otp-box" role="group" aria-label="6-digit verification code">
+                        @for (var i = 0; i < 6; i++)
+                        {
+                            <input class="otp-input" type="text" inputmode="numeric" maxlength="1" autocomplete="@((i == 0) ? "one-time-code" : "off")" aria-label="Digit @(i + 1)" />
+                        }
+                    </div>
+                    <span class="reset-field-error otp-error" id="otpError" aria-live="polite"></span>
+                    <p class="reset-expiry">6-digit code expires in 5 minutes</p>
+                    <button type="submit" class="reset-primary-btn">Verify Code &amp; Continue <span aria-hidden="true">→</span></button>
+                </form>
+
+                <div class="reset-actions">
+                    <button type="button" id="resendCodeBtn" class="reset-text-btn reset-text-primary">↻ Resend Code</button>
+                    <a asp-controller="AuthForm" asp-action="Login" class="reset-text-btn">Cancel</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="~/Views/AuthForm/ForgotPassword/js/forgot-password.js"></script>
+</body>
+</html>
