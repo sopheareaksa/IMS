@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 
 namespace IMS.Controllers
 {
@@ -6,16 +6,15 @@ namespace IMS.Controllers
     {
         public IActionResult Index()
         {
-<<<<<<< HEAD
-            return View("~/Views/Admin/html/InsuranceClaim.cshtml");
-=======
+            if (!User.IsInRole("Customer"))
+                return View("~/Views/Admin/html/InsuranceClaim.cshtml");
+
             ViewData["Title"] = "File a Claim";
             ViewData["PageTitle"] = "My Insurance Policies";
             ViewData["ActiveMenu"] = "Claims";
             ViewData["Portal"] = "Customer";
-            ViewData["PortalUserName"] = User?.Identity?.IsAuthenticated == true && !string.IsNullOrWhiteSpace(User.Identity.Name) ? User.Identity.Name : "Kimleng90";
+            ViewData["PortalUserName"] = User.Identity?.Name;
             return View("~/Views/Customer/html/FileClaim.cshtml");
->>>>>>> 3904370 (Add insurance controllers and customer pages)
         }
     }
 }
