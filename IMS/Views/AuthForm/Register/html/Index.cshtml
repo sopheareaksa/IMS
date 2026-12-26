@@ -1,4 +1,4 @@
-@{
+﻿@{
     Layout = null;
     var activeAccountType = (ViewData["AccountType"]?.ToString() ?? "Customer") == "Partner"
         ? "Partner"
@@ -280,7 +280,11 @@
                                    data-required-group="Partner" />
                         </div>
 
-                        <div class="reg-grid-2">
+                        <div class="reg-field">
+    <label class="reg-label" for="regNo"><span>Registration Number</span> <span class="reg-req">*</span></label>
+    <input id="regNo" name="regNo" type="text" class="reg-input" maxlength="50" placeholder="e.g. REG-00123" value="@ViewData["RegNo"]" data-required-group="Partner" />
+</div>
+<div class="reg-grid-2">
                             <div class="reg-field">
                                 <label class="reg-label" for="regCompanyEmail">
                                     <span>Business Email</span>
@@ -384,3 +388,4 @@
     <script src="~/Views/AuthForm/Register/js/register.js"></script>
 </body>
 </html>
+

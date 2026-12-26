@@ -21,20 +21,29 @@ document.addEventListener('DOMContentLoaded', function () {
         actionButtons: [btnApprove, btnReject, btnSuspend, btnCommission],
         getSelectionLabel: function (row) {
             return row.dataset.companyName || 'Selected company';
+        },
+        onSelect: function (row) {
+            if (!row) return;
+            const status = row.dataset.status;
+            const isHost = row.dataset.host === 'true';
+            btnApprove.disabled = isHost || status === 'Approved';
+            btnReject.disabled = isHost || status !== 'Pending';
+            btnSuspend.disabled = isHost || status !== 'Approved';
+            btnCommission.disabled = isHost;
         }
     });
 
-    btnApprove?.addEventListener('click', function () {
-        window.IMSGlobal?.setRowStatusBadge(selector?.getSelected(), 'Approved', 'bg-success-subtle text-success');
-    });
+    function saveStatus(status) {
+        const row = selector?.getSelected();
+        if (!row) return;
+        document.getElementById('statusCompanyId').value = row.dataset.id;
+        document.getElementById('statusValue').value = status;
+        document.getElementById('statusForm').requestSubmit();
+    }
 
-    btnReject?.addEventListener('click', function () {
-        window.IMSGlobal?.setRowStatusBadge(selector?.getSelected(), 'Rejected', 'bg-danger-subtle text-danger');
-    });
-
-    btnSuspend?.addEventListener('click', function () {
-        window.IMSGlobal?.setRowStatusBadge(selector?.getSelected(), 'Suspended', 'bg-secondary-subtle text-secondary');
-    });
+    btnApprove?.addEventListener('click', () => saveStatus('Approved'));
+    btnReject?.addEventListener('click', () => saveStatus('Rejected'));
+    btnSuspend?.addEventListener('click', () => saveStatus('Suspended'));
 
     btnCommission?.addEventListener('click', function () {
         const selectedRow = selector?.getSelected();
@@ -43,28 +52,18 @@ document.addEventListener('DOMContentLoaded', function () {
             commissionCompanyLabel.textContent = selectedRow.dataset.companyName || 'Carrier Company';
         }
         if (commissionRateInput) {
-            commissionRateInput.value = selectedRow.dataset.commission || '10';
+            commissionRateInput.value = selectedRow.dataset.commission || '0';
         }
         bootstrap.Modal.getOrCreateInstance(commissionModalEl).show();
     });
 
     commissionForm?.addEventListener('submit', function (event) {
-        event.preventDefault();
         const selectedRow = selector?.getSelected();
-        if (!selectedRow || !commissionRateInput) return;
-
-        const rate = parseFloat(commissionRateInput.value);
-        if (Number.isNaN(rate) || rate < 0 || rate > 100) return;
-
-        selectedRow.dataset.commission = String(rate);
-        const commissionCell = selectedRow.querySelector('[data-col="commission"]');
-        if (commissionCell) {
-            commissionCell.textContent = `${rate}%`;
+        if (!selectedRow) {
+            event.preventDefault();
+            return;
         }
-
-        if (commissionModalEl && typeof bootstrap !== 'undefined') {
-            bootstrap.Modal.getInstance(commissionModalEl)?.hide();
-        }
+        document.getElementById('commissionCompanyId').value = selectedRow.dataset.id;
     });
 
     window.IMSGlobal?.onGlobalSearch(function (query) {
