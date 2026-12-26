@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 
 namespace IMS.Controllers
 {
@@ -14,15 +14,9 @@ namespace IMS.Controllers
             return View("~/Views/Admin/html/Dashboard.cshtml");
         }
 
-        public IActionResult Company()
-        {
-            return View("~/Views/Admin/html/company.cshtml");
-        }
+        public IActionResult Company() => RedirectToAction("Index", "Companies");
 
-        public IActionResult Companies()
-        {
-            return View("~/Views/Admin/html/company.cshtml");
-        }
+        public IActionResult Companies() => RedirectToAction("Index", "Companies");
 
         public IActionResult Staff()
         {
@@ -70,3 +64,4 @@ namespace IMS.Controllers
         }
     }
 }
+

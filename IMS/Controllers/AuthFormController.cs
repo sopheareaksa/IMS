@@ -1,50 +1,59 @@
-using Microsoft.AspNetCore.Authentication;
+using IMS.Data;
+using IMS.Models;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.DependencyInjection;
+using Microsoft.EntityFrameworkCore;
 
 namespace IMS.Controllers
 {
-    public class AuthFormController : Controller
+    public class AuthFormController(
+        UserManager<ApplicationUser> users,
+        SignInManager<ApplicationUser> signIn,
+        ApplicationDbContext db) : Controller
     {
-        public IActionResult Index()
-        {
-            return RedirectToAction(nameof(Login));
-        }
+        private const string LoginView = "~/Views/AuthForm/Login/html/Index.cshtml";
+        private const string RegisterView = "~/Views/AuthForm/Register/html/Index.cshtml";
+
+        public IActionResult Index() => RedirectToAction(nameof(Login));
 
         [HttpGet]
-        public IActionResult Login()
-        {
-            return View("~/Views/AuthForm/Login/html/Index.cshtml");
-        }
+        public IActionResult Login() => View(LoginView);
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Login(string? emailOrUsername, string? password)
+        public async Task<IActionResult> Login(string? emailOrUsername, string? password, string? returnUrl = null)
         {
+            ViewData["EmailOrUsername"] = emailOrUsername;
             if (string.IsNullOrWhiteSpace(emailOrUsername) || string.IsNullOrWhiteSpace(password))
-            {
-                ViewData["EmailOrUsername"] = emailOrUsername;
-                ViewData["LoginError"] = "Please enter both your email/username and password.";
-                return View("~/Views/AuthForm/Login/html/Index.cshtml");
-            }
+                return LoginFailed("Please enter both your email/username and password.");
 
+            var user = await users.FindByNameAsync(emailOrUsername)
+                       ?? await users.FindByEmailAsync(emailOrUsername);
+            if (user == null || user.Status != "Active")
+                return LoginFailed("Invalid login or password.");
+
+            var result = await signIn.PasswordSignInAsync(user, password, isPersistent: false, lockoutOnFailure: true);
+            if (!result.Succeeded)
+                return LoginFailed("Invalid login or password.");
+
+            user.LastLogin = DateTime.UtcNow;
+            await users.UpdateAsync(user);
+
+            if (Url.IsLocalUrl(returnUrl)) return LocalRedirect(returnUrl);
             return RedirectToAction("Index", "Dashboard");
+        }
+
+        private IActionResult LoginFailed(string message)
+        {
+            ViewData["LoginError"] = message;
+            return View(LoginView);
         }
 
         [HttpGet]
         [HttpPost]
         public async Task<IActionResult> Logout()
         {
-            var schemeProvider = HttpContext.RequestServices.GetService<IAuthenticationSchemeProvider>();
-            if (schemeProvider != null)
-            {
-                var defaultSignOut = await schemeProvider.GetDefaultSignOutSchemeAsync();
-                if (defaultSignOut != null)
-                {
-                    await HttpContext.SignOutAsync(defaultSignOut.Name);
-                }
-            }
-
+            await signIn.SignOutAsync();
             return RedirectToAction(nameof(Login));
         }
 
@@ -52,37 +61,22 @@ namespace IMS.Controllers
         public IActionResult Register(string? type = null)
         {
             if (string.Equals(type, "Partner", StringComparison.OrdinalIgnoreCase))
-            {
                 ViewData["AccountType"] = "Partner";
-            }
-
-            return View("~/Views/AuthForm/Register/html/Index.cshtml");
+            return View(RegisterView);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Register(
-            string? accountType,
-            string? username,
-            string? email,
-            string? password,
-            string? fullName,
-            string? phoneNumber,
-            string? residentialAddress,
-            string? dateOfBirth,
-            string? nationalId,
-            string? companyName,
-            string? companyEmail,
-            string? companyPhone,
-            string? leadAgentFullName,
-            string? companyAddress,
-            string? branch)
+        public async Task<IActionResult> Register(
+            string? accountType, string? username, string? email, string? password,
+            string? fullName, string? phoneNumber, string? residentialAddress,
+            string? dateOfBirth, string? nationalId, string? companyName, string? regNo,
+            string? companyEmail, string? companyPhone, string? leadAgentFullName,
+            string? companyAddress, string? branch)
         {
-            var normalizedType = string.Equals(accountType, "Partner", StringComparison.OrdinalIgnoreCase)
-                ? "Partner"
-                : "Customer";
+            var isPartner = string.Equals(accountType, "Partner", StringComparison.OrdinalIgnoreCase);
 
-            ViewData["AccountType"] = normalizedType;
+            ViewData["AccountType"] = isPartner ? "Partner" : "Customer";
             ViewData["Username"] = username;
             ViewData["Email"] = email;
             ViewData["FullName"] = fullName;
@@ -91,37 +85,87 @@ namespace IMS.Controllers
             ViewData["DateOfBirth"] = dateOfBirth;
             ViewData["NationalId"] = nationalId;
             ViewData["CompanyName"] = companyName;
+            ViewData["RegNo"] = regNo;
             ViewData["CompanyEmail"] = companyEmail;
             ViewData["CompanyPhone"] = companyPhone;
             ViewData["LeadAgentFullName"] = leadAgentFullName;
             ViewData["CompanyAddress"] = companyAddress;
             ViewData["Branch"] = branch;
 
-            if (string.IsNullOrWhiteSpace(username) ||
-                string.IsNullOrWhiteSpace(email) ||
-                string.IsNullOrWhiteSpace(password) ||
-                password.Length < 6)
+            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(email) ||
+                string.IsNullOrWhiteSpace(password) || password.Length < 6)
+                return RegisterFailed("Please provide a valid username, email, and a password of at least 6 characters.");
+
+            if (!isPartner && (string.IsNullOrWhiteSpace(fullName) || string.IsNullOrWhiteSpace(phoneNumber) ||
+                               string.IsNullOrWhiteSpace(nationalId)))
+                return RegisterFailed("Please fill in your full legal name, phone number, and national ID / passport.");
+
+            if (isPartner)
             {
-                ViewData["RegisterError"] = "Please provide a valid username, email address, and a password of at least 6 characters.";
-                return View("~/Views/AuthForm/Register/html/Index.cshtml");
+                if (string.IsNullOrWhiteSpace(companyName) || string.IsNullOrWhiteSpace(regNo) ||
+                    string.IsNullOrWhiteSpace(companyEmail) || string.IsNullOrWhiteSpace(companyPhone) ||
+                    string.IsNullOrWhiteSpace(leadAgentFullName))
+                    return RegisterFailed("Please fill in the company name, registration number, email, phone, and lead agent name.");
+
+                if (await db.Companies.AnyAsync(c => c.RegNo == regNo.Trim()))
+                    return RegisterFailed("That registration number is already registered.");
             }
 
-            if (normalizedType == "Customer" &&
-                (string.IsNullOrWhiteSpace(fullName) || string.IsNullOrWhiteSpace(phoneNumber) || string.IsNullOrWhiteSpace(nationalId)))
+            // User, roles and profile are saved together or not at all.
+            await using var transaction = await db.Database.BeginTransactionAsync();
+
+            var user = new ApplicationUser { UserName = username.Trim(), Email = email.Trim() };
+            var result = await users.CreateAsync(user, password);
+            if (!result.Succeeded)
+                return RegisterFailed(string.Join(" ", result.Errors.Select(e => e.Description)));
+
+            string[] roles = isPartner ? [AppRoles.Company, AppRoles.Agent] : [AppRoles.Customer];
+            var roleResult = await users.AddToRolesAsync(user, roles);
+            if (!roleResult.Succeeded)
+                return RegisterFailed("Could not assign the account role.");
+
+            if (isPartner)
             {
-                ViewData["RegisterError"] = "Please fill in your full legal name, phone number, and national ID / passport.";
-                return View("~/Views/AuthForm/Register/html/Index.cshtml");
+                var company = new Company
+                {
+                    UserId = user.Id,
+                    Name = companyName!.Trim(),
+                    RegNo = regNo!.Trim(),
+                    Email = companyEmail!.Trim(),
+                    Phone = companyPhone!.Trim(),
+                    Address = companyAddress?.Trim()
+                };
+                company.Agents.Add(new Agent
+                {
+                    UserId = user.Id,
+                    FullName = leadAgentFullName!.Trim(),
+                    Phone = companyPhone.Trim(),
+                    Branch = branch?.Trim()
+                });
+                db.Companies.Add(company);
+            }
+            else
+            {
+                db.Customers.Add(new Customer
+                {
+                    UserId = user.Id,
+                    FullName = fullName!.Trim(),
+                    Phone = phoneNumber!.Trim(),
+                    Address = residentialAddress?.Trim(),
+                    NationalId = nationalId!.Trim(),
+                    DateOfBirth = DateOnly.TryParse(dateOfBirth, System.Globalization.CultureInfo.InvariantCulture, out var dob) ? dob : null
+                });
             }
 
-            if (normalizedType == "Partner" &&
-                (string.IsNullOrWhiteSpace(companyName) || string.IsNullOrWhiteSpace(companyEmail) ||
-                 string.IsNullOrWhiteSpace(companyPhone) || string.IsNullOrWhiteSpace(leadAgentFullName)))
-            {
-                ViewData["RegisterError"] = "Please fill in the company name, company email, company phone, and lead agent full name.";
-                return View("~/Views/AuthForm/Register/html/Index.cshtml");
-            }
-
+            await db.SaveChangesAsync();
+            await transaction.CommitAsync();
             return RedirectToAction(nameof(Login));
+        }
+
+        private IActionResult RegisterFailed(string message)
+        {
+            ViewData["RegisterError"] = message;
+            return View(RegisterView);
         }
     }
 }
